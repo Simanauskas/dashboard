@@ -72,6 +72,231 @@ and never once done.
 
 ---
 
+## 2026-11-29
+- adherence: **no ACTION REQUIRED and no WATCH — "Every prescribed session type has been trained at
+  least once."** Window 8–29 Nov: **ski 4 / 4 on track** · row 0 prescribed / **2 done
+  (unprescribed)** · **hyrox 1 / 1 on track** · **strength 3 / 5 on track** · **cycle 1 / 4 on
+  track** · **tennis 1 / 6 on track** · **run 8 / 6, short by 2**. `check_plan.py` exited **0** —
+  no line over the cap. Benchmarks already due: 12 Nov NOTHING LOGGED (historical, week closed) ·
+  21 Nov type match, resolved · 27 Nov type match, **resolved by yesterday's run and the whole of
+  its decision**. Next 14d: **Fri 4 Dec**, rewritten yesterday to `4×2km at 14.3kmh / 4:12`.
+- readiness: **HRV 52 against a baseline of 53 — 1ms under, level.** Sleep **491min**: deep 150,
+  REM 51, light 290, awake 22 — **the longest night of the last ten**. **RHR 42.** Over 21 days RHR
+  ran **36–43, mean 41.1, zero readings above 46** — no excursion outside the 38–46 range anywhere
+  in the window. SpO2 94, resp 11.0. 178 daily / 177 sleep rows, contiguous. LAST_RUN and LAST_DATA
+  both **2026-11-29T07:07Z** against TODAY 2026-11-29 — **sync healthy, 0h old**. Engine, read live
+  off the committed file: readiness **6/10**, TSB **−18.81** (from −22.79 yesterday and −25.56 on
+  the 26th — third consecutive rise), ATL **57.16** (from 61.47), CTL **38.35**, `consecutiveHard`
+  **0**, `daysSinceRest` **2**, **`forceRest` FALSE**, **`easeHard` FALSE** (`easeWhy` null),
+  `scale` **1.0**, `unplanned7` **46**. Week 12, day seven: `doneTrimp` **387**, `remainingPlanned`
+  **151**, `projected` **538**, `projectedRaw` 538, `trimmedBy` **0**, band 440–580, mid 510,
+  `over` false, `under` false, and **`adjustments` is EMPTY** — the engine is asking for nothing.
+- decision: **NO CHANGE.** `SCHEDULE`, `TAPER_PLAN`, `RACE`, `PREV_RACE`, `STATION_TARGETS`,
+  `RACE_BUDGET` and `RACE_GAINS` are all byte-identical. `src/App.jsx` is untouched; this commit
+  carries `PLAN_LOG.md` only.
+- why: **every one of the eight things I am made to check came back clean, and the single open item
+  — the 1h15 long run at 0 for 3 — is live on the board today with a dated trigger that fires
+  tomorrow morning on data this run cannot have.** Acting on it today would mean deciding with
+  strictly less information than the 30 Nov run will hold, while the session still has eight hours
+  to land.
+- watching: **the long run**, trigger restated and sharpened in §4, fires Mon 30 Nov; **the HRV
+  trigger from yesterday**, whose boundary lands at exactly 55.00 today and which I have resolved
+  in writing in §3 so tomorrow does not dither; **Sat 5 Dec deliberately left empty** as the
+  destination that trigger needs (§5); **row at 0 prescribed / 2 done**, which is him defending a
+  strength for free and is not a gap (§7).
+
+### 1. The eight checks, and why each one is a hold rather than timidity
+This is the section that matters, because "NO CHANGE" is exactly what failed for fourteen mornings
+in September. The difference is not the verdict, it is whether the verdict was reached by looking.
+
+| # | What I am made to check | Finding | Hold or act |
+|---|---|---|---|
+| 1 | ACTION REQUIRED (3+ prescribed, 0 done) | **none** | — |
+| 2 | WATCH (2× prescribed, 0 done) | **none** | — |
+| 3 | Benchmark in next 14d on a day he does not train | Fri 4 Dec; **he trained 5 of 5 Fridays since 25 Oct**, and ran this exact session last Friday | hold |
+| 4 | Is the phase still right? | Base II · Threshold to 20 Dec, 3 weeks left, 118 days to Copenhagen | hold |
+| 5 | Are the bands realistic? | week 12 lands **538 of 440–580 unaided**, week 13 prices at **494** | hold |
+| 6 | Has a weakness moved? | ski **2:14 → 2:10 → 2:04 per 500m in 11 days** (§7) — moving, and still the right headline | hold |
+| 7 | Sustained hrvBaseline shift / RHR excursion | baseline slide **reversed**; RHR max 43, no excursion (§3) | hold, and say so |
+| 8 | Line over the length cap | `check_plan.py` exit 0 | — |
+| — | 1h15 long run, 0 for 3 | real, open, **trigger fires tomorrow** (§4) | hold today only |
+
+Nothing in that table is a judgement call deferred. Seven rows are closed by the data. Row 3 is
+closed by a fact nobody had checked before this morning — his Friday attendance — and row 8 and
+rows 1–2 are closed by the two scripts. Only the last row is held, for one morning, for a stated
+reason that expires tomorrow.
+
+### 2. The number that decides today without my help
+Week 12 is in its last day. `doneTrimp` is **387** against a 440–580 band. What is still written
+for today is tennis at 11:30 (est **51**) and the 1h15 long run (est **101**).
+
+- Both land → **539**. Five over the 510 midpoint. The week closes almost exactly mid-band.
+- Tennis only, long run skipped → **438**. **Two under the 440 floor.**
+
+So the long run is not merely the open item in the plan; it is the difference between week 12
+closing mid-band and closing fractionally beneath its own floor. That is the strongest possible
+argument for leaving the board exactly as it is this morning: the written session is already the
+right size, on the right day, to land the week where the band wants it. Writing anything additional
+today would push past the ceiling or force the governor to trim the one line I most want to land —
+the same trap yesterday's run identified for Sat 28 Nov, and it was right.
+
+### 3. The physiological signal: yesterday's HRV slide has reversed, on all four metrics
+Yesterday's entry named a 35% fall in the 7-day HRV mean and called it a real signal that did not
+yet justify cutting anything. One morning later, every limb of that reading has turned:
+
+| | 25 Nov | 26 Nov | 27 Nov | 28 Nov | **29 Nov** |
+|---|---|---|---|---|---|
+| `hrvBaseline` | 62 | 56 | 54 | 51 | **53** |
+| TSB | — | −25.56 | — | −22.79 | **−18.81** |
+| ATL | — | 63.19 | — | 61.47 | **57.16** |
+| sleep (min) | 465 | 444 | 433 | 419 | **491** |
+
+The baseline has risen for the first time in five days. The 7-day HRV mean is **55.00** against
+**53.14** for the window ending yesterday — up, not down. TSB has climbed three mornings running
+off the deepest point of this block. Last night was 491 minutes, the longest of the last ten and
+58 minutes above the week's own mean. RHR is 42, inside 38–46, with a 21-day range of 36–43 and
+not one reading above 46; the last excursion was 31 Oct at 54, four weeks ago.
+
+So the honest statement about the signal is: **it was a lagging reflection of a hard fortnight, it
+has turned, and the hole is filling in.** `easeHard` is false with all four limbs clear for the
+second consecutive morning, and `adjustments` is empty. There is nothing here to cut.
+
+### 4. The 55.00 boundary, resolved in writing so tomorrow does not have to think about it
+Yesterday's trigger reads: act from Mon 30 Nov if **the 7-day HRV mean is still under 55**, or
+**any single RHR reading comes in above 46**.
+
+The 7-day mean this morning is **55.00 exactly**. That is a coin balanced on its edge, and a
+trigger that can be argued either way is a trigger that will be argued. Resolving it now, with
+reasons, so the 30 Nov run reads a decision and not a puzzle:
+
+- **55.00 does not fire it.** "Under 55" means strictly below. 55.00 is not below 55.
+- **More importantly, the direction has already answered the question the trigger was asking.**
+  It was written to catch a *continuing* slide. The mean rose (53.14 → 55.00), the baseline rose
+  (51 → 53), TSB rose for a third morning, and sleep came in at the week's best. Four metrics, all
+  turning the same way. A trigger built to detect deterioration should not fire into a recovery.
+- **The RHR limb is nowhere near.** Max 43 over 21 days against a threshold of 46.
+
+**Restated trigger for Mon 30 Nov and after**, unchanged in substance, with the edge case closed:
+act if the 7-day HRV mean is **below 55 and falling against the prior window**, or any single RHR
+reading exceeds 46. The prescribed action is unchanged and still specified: drop the 4th rep from
+Fri 4 Dec back to 3×2km at 14.3, and cut Wed 2 Dec's compromised brick to a Z2 run of the same
+duration. Both single-line edits, neither touches a band.
+
+### 5. The long run: why today is the one morning on which holding is right
+The case against holding is strong and I want it written down rather than skipped. The 1h15 line
+has been written for Sun 22 Nov (**missed**), Sun 29 Nov (**live today**) and Sun 6 Dec. At the
+1h10 rung it landed twice, 8 Nov (1:12:53) and 11 Nov (1:11:03). At 1h15 it is **0 for 3** if today
+fails. `adherence.py` does not flag it, because it aggregates by *type*: run reads 8 / 6, "short by
+2", and the specific line's 0-for-3 hides inside that. This is precisely the shape of the September
+failure, and I am not going to pretend otherwise.
+
+Three things make holding correct **today specifically**, and none of them would be true tomorrow:
+
+1. **The session is live and unexpired.** It is Sunday morning. Tennis is at 11:30 and the rest of
+   the day is clear. Marking a session as not-happening while it still has eight hours to happen is
+   not judgement, it is guessing.
+2. **The magnitude is not the problem, so there is no rung to correct.** Yesterday's 14.5kmh
+   finding applied the ladder rule — a rung climbs only after it lands — and I checked whether the
+   same logic demotes 1h15 to 1h10. It does not. His delivered long run is **1:12:53**, which is
+   **97% of a 1h15 ask**. 14.5kmh was a *ceiling* because the delivered pace sat 0.2kmh below it
+   across a 40ms HRV swing. 1h15 is not a ceiling; it is two minutes above a run he has already
+   completed. The failure mode is **occurrence, not magnitude** — and occurrence is what tomorrow's
+   trigger addresses.
+3. **Moving the weekday is explicitly the wrong instrument, and buys nothing mechanically.** The
+   week is a checklist: the dashboard ticks the line whichever day a matching activity lands on. I
+   am told not to move sessions around the week to chase where he trained unless the session is not
+   happening at all — and `adherence.py` does not say that. Sunday is also not a structurally dead
+   slot: he trained **5 of 5 Sundays since 25 Oct**, and the longest run of this entire block,
+   1:12:53 on **8 Nov, a Sunday**, landed in exactly this slot.
+
+**Trigger, unchanged, firing tomorrow:** on Mon 30 Nov, if no run of **65 minutes or more** appears
+anywhere in week 12 (23–29 Nov), the long run moves off Sunday onto the empty **Sat 5 Dec**. Week
+13 opens tomorrow, so that is an edit to a week he has not started. **Sat 5 Dec is therefore being
+left empty on purpose** — it is the destination this trigger needs, and filling it today would cost
+tomorrow its only move. If a 65-minute run does land today, the Sunday slot is vindicated for the
+second time and the line stays put. Either way, tomorrow decides it with data. It does not carry to
+a fourth week.
+
+### 6. Yesterday's empty Saturday was the right call, and the data now says so
+Yesterday's run left Sat 28 Nov empty against the temptation of the first green readiness morning
+in five days. He trained anyway — and he trained **light**: a 2500m row at 2:00/500m (TRIMP **19**)
+and an upper-body session at **OHP 45** against OHP 55 the week before (TRIMP **18**). **37 TRIMP
+total**, on a day written as empty.
+
+That is worth recording because it is evidence about how he reads the board. An empty day did not
+become a hard day; it became a light one of his own choosing. `unplanned7` is **46** this morning,
+down from 64, and the week still lands at 538 of 440–580. The lesson for future runs: leaving a day
+empty before a heavy Sunday does not leak load, and the 28 Nov reasoning should be reused rather
+than second-guessed.
+
+### 7. Ski is responding — the September failure mode is now fully closed
+Recorded because this file's own opening paragraph is about ski being prescribed twice and trained
+zero times between 12 and 25 Sep. It is worth stating plainly that this is over:
+
+| date | session | split per 500m |
+|---|---|---|
+| 13 Nov | SkiErg 4×560m | 2:14 |
+| 17 Nov | SkiErg 2304m in 10:00 | 2:10 |
+| 24 Nov | SkiErg 3×1000m | **2:04** |
+| 25 Nov | 500m off 1km runs, 4 rounds | **2:02 / 2:04 / 2:04** |
+
+**Ten seconds per 500m in eleven days**, and the 25 Nov figures are *compromised* — off running
+legs, which is the specific Athens gap (3:54 fresh TT, 4:18 raced). `adherence.py` reads ski 4 / 4
+on track. Athens ranked it top 29.8%, his weakest element, so it remains the correct headline of
+this block and the Tue 1 Dec and Wed 2 Dec lines stay as written.
+
+I considered whether the Tue 1 Dec ask of **2:05/500m** is now behind him, given he delivered 2:04
+on 24 Nov and 2:02 compromised on the 25th. I am leaving it: the rep count climbing 3 → 4 at a held
+split is the same volume-before-speed logic yesterday applied to the run, the 2:02s were 500m
+pieces rather than 1000m, and it was decided yesterday on this same evidence. Re-litigating a
+one-day-old decision on unchanged data is not analysis.
+
+**Row, meanwhile, is at 0 prescribed / 2 done** — he is rowing unprompted, and rowed 2500m at
+2:00/500m on Saturday. Row was top 11.4% at Athens, on the protect list. He is defending a strength
+for free, which is exactly what the profile asks for and exactly what should *not* be prescribed
+training time. No action, and no line.
+
+### 8. What I deliberately left alone
+- **All of week 12, byte-identical.** Rewriting a week he is partway through needs a physiological
+  reason. The signal from yesterday has reversed (§3), the engine asks for nothing, and the week
+  lands mid-band (§2). There is no reason on offer.
+- **All of week 13, byte-identical**, including the Fri 4 Dec benchmark and the Base II phase note,
+  both rewritten yesterday and both still correct on today's data.
+- **Sat 5 Dec left empty** — deliberately, as tomorrow's trigger destination (§5). Also: week 13
+  already prices at **494** written, and week 12 absorbed ~120 of unplanned load on top of a
+  similar written total, so an added session would likely push past 580 and invite a trim.
+- **The Base I phase note, which is far longer than two sentences.** The two-sentence rule applies
+  to a note I touch; that phase ended 8 Nov and I am told not to rewrite weeks that are already
+  over. Left alone on purpose, not missed.
+- **`RACE`, `PREV_RACE`, `STATION_TARGETS`, `RACE_BUDGET`, `RACE_GAINS`** — no race added, no result
+  known, no target moved.
+- **The 12 Nov "NOTHING LOGGED" benchmark**, which will sit in the 21-day window until 3 Dec. Its
+  week is closed and it cannot be resolved retroactively; it is not an open item.
+
+### 9. Verification before pushing
+- `python3 check_plan.py` → **exit 0**, "plan lines OK (text ≤ 60, why ≤ 120, from 2026-11-09)".
+- `npm run build` → **clean**, "✓ built in 1.25s", both pages emitted (`main-BWV4jrVF.js`,
+  `log-DijPDDS-.js`). `npm install` was needed first in this container; the resulting
+  `package-lock.json` churn was reverted before committing.
+- **Patch-anchor assertions** (gotcha 14), all eleven: TODAY, LAST_RUN, LAST_DATA, hrvBaseline,
+  daily, sleep, weight, nutrition, body, CSV_DATA, HYROX_DATA — **all present**.
+- **`update.patch()` round-trip** against a copy of the real `src/App.jsx` in the scratchpad, module
+  body (lines 1–1099, above `# ── Main ──`) imported with `-I` from a separate driver directory:
+  **0 failures.** INSERT of a new day — daily **178 → 179**, sleep **177 → 178**, CSV **420 → 421**,
+  both arrays sorted with no duplicates, **every one of 357 wellness rows keeps its 4-space
+  indent**, weight upserted inside its own array span with **`vo2max` byte-identical** (gotcha 4).
+  REFRESH of an existing day (28 Nov) — daily stays 179 and sleep 178, the row **replaced in place
+  and not deleted**, `hrv:59` present, indent held (gotcha 2). **SCHEDULE and TAPER_PLAN
+  byte-identical through both patches.** `TODAY` unmoved with `advance_today=False`.
+- `git diff --stat` on `src/App.jsx` → **no change**, as intended.
+- `python3 adherence.py --days 21` → verdicts unchanged, no new flag.
+
+### 10. Consecutive no-change runs preceding this one
+**Zero.** 28 Nov CHANGED (the 4×2km benchmark and the phase note), 26 Nov CHANGED (three edits),
+25 Nov CHANGED (one line). The last NO CHANGE was 21 Nov, eight days ago. The passivity check does
+not bite this morning: three consecutive acting runs sit behind this one, and this morning's hold
+is a one-day hold on a single item with a dated trigger, not a fourteenth shrug.
+
 ## 2026-11-28
 - adherence: **no ACTION REQUIRED and no WATCH — "Every prescribed session type has been trained at
   least once."** Window 7–28 Nov: **ski 4 / 4 on track** · row 0 / 1 · **hyrox 1 / 1 on track** ·
