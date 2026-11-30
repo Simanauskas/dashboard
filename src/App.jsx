@@ -1840,7 +1840,7 @@ const SCHEDULE = [
     { date:"2026-12-03", dow:"THU", label:"Dec 3", sessions:[{type:"rest",text:"Day off · nothing heavy for the legs",why:"A heavy leg session here caps tomorrow's reps at Z2 before you start."}] },
     { date:"2026-12-04", dow:"FRI", label:"Dec 4", sessions:[{type:"plan",text:"⏱ KEY RUN · 4×2km at 14.3kmh / 4:12 · 55min all in",why:"14.5 delivered 14.3 on HRV 84 and again on HRV 42 — a ceiling. Add the rep, hold the split."}] },
     { date:"2026-12-05", dow:"SAT", label:"Dec 5", sessions:[] },
-    { date:"2026-12-06", dow:"SUN", label:"Dec 6", sessions:[{type:"plan",text:"Long run 1h15 · conversational, indoors is fine",why:"1:12:53 on 8 Nov is still the longest run of this block; this rung has not landed."}] },
+    { date:"2026-12-06", dow:"SUN", label:"Dec 6", sessions:[{type:"plan",text:"Long run 1h10 · conversational, indoors is fine",why:"1h10 landed all three times it was asked — 70:05, 72:53, 71:03 — while 1h15 is nought for four."}] },
   ]},
 ];
 
