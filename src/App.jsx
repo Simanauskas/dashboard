@@ -1314,11 +1314,11 @@ Cycling,2026-04-18 12:38:04,false,"VLN - 100km","36,61","1.339","03:41:36","104"
 
 const TODAY = "2026-12-01";
 // LAST_RUN: when update.py last attempted a sync (any outcome). LAST_DATA: when fresh Garmin data was last ingested. Both ISO UTC, written by update.py.
-const LAST_RUN  = "2026-12-01T21:07:00Z";
-const LAST_DATA = "2026-12-01T21:07:00Z";
+const LAST_RUN  = "2026-12-01T22:07:00Z";
+const LAST_DATA = "2026-12-01T22:07:00Z";
 
 // LAST_MFP: when mfp.py last fetched MyFitnessPal successfully ("" = never connected).
-const LAST_MFP  = "2026-12-01T21:07:00Z";
+const LAST_MFP  = "2026-12-01T22:07:00Z";
 
 // Column layout that update.py's fetch_activities() actually writes: 44 fields.
 // The header row embedded in CSV_DATA is the older 42-column Garmin export
@@ -1840,7 +1840,7 @@ const SCHEDULE = [
   ]},
   { week:13, label:"Nov 30–Dec 6", theme:"Base II · Threshold", days:[
     { date:"2026-11-30", dow:"MON", label:"Nov 30", sessions:[{type:"rest",text:"Full rest · zero logged, not even the commute",why:"Six days of load by Sunday; a commute is enough to stop this counting as rest."}] },
-    { date:"2026-12-01", dow:"TUE", label:"Dec 1", sessions:[{type:"tennis",cal:true,text:"Tennis 🎾 · session with Edvinas · 10:00"},{type:"plan",text:"Ski 21min · 4×1000m at 2:05/500m · 90s gap",why:"All three reps held 2:04/500m on 24 Nov, so the rep count goes up, not the split."},{type:"plan",text:"Gym 40min · upper lift + sled pull 8×25m",why:"If the trip slides to another day, take the ski and the sled with it."}] },
+    { date:"2026-12-01", dow:"TUE", label:"Dec 1", sessions:[{type:"plan",text:"Ski 21min · 4×1000m at 2:05/500m · 90s gap",why:"All three reps held 2:04/500m on 24 Nov, so the rep count goes up, not the split."},{type:"plan",text:"Gym 40min · upper lift + sled pull 8×25m",why:"If the trip slides to another day, take the ski and the sled with it."}] },
     { date:"2026-12-02", dow:"WED", label:"Dec 2", sessions:[{type:"plan",text:"Compromised brick 50min · 4× (1km 4:45 → 500m ski 2:02)",why:"Ski 2:02/500m off running legs on 25 Nov, three rounds — add the fourth, hold the split."}] },
     { date:"2026-12-03", dow:"THU", label:"Dec 3", sessions:[{type:"rest",text:"Day off · nothing heavy for the legs",why:"A heavy leg session here caps tomorrow's reps at Z2 before you start."}] },
     { date:"2026-12-04", dow:"FRI", label:"Dec 4", sessions:[{type:"plan",text:"⏱ KEY RUN · 4×2km at 14.3kmh / 4:12 · 55min all in",why:"14.5 delivered 14.3 on HRV 84 and again on HRV 42 — a ceiling. Add the rep, hold the split."}] },
