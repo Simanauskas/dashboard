@@ -1,0 +1,50 @@
+{
+  "v": 1,
+  "id": "2026-11-25-2048-skierg",
+  "kind": "erg",
+  "activity": "SkiErg",
+  "start": "2026-11-25T20:48:07+02:00",
+  "end": null,
+  "feel": 50,
+  "rpe": 8,
+  "notes": "",
+  "title": "",
+  "erg": {
+    "machine": "SkiErg",
+    "rest_sec": 90,
+    "pieces": [
+      {
+        "m": 1000,
+        "sec": 244,
+        "spm": null
+      },
+      {
+        "m": 1000,
+        "sec": 245,
+        "spm": null
+      },
+      {
+        "m": 1000,
+        "sec": 242,
+        "spm": null
+      },
+      {
+        "m": 1000,
+        "sec": 246,
+        "spm": null
+      },
+      {
+        "m": null,
+        "sec": null,
+        "spm": null
+      }
+    ],
+    "damper": 4
+  },
+  "status": {
+    "state": "no_match",
+    "errors": 0,
+    "message": "no Garmin activity found within 3 days"
+  },
+  "received": "2026-12-01T19:26:28+00:00"
+}
