@@ -72,6 +72,303 @@ and never once done.
 
 ---
 
+## 2026-12-01
+- adherence: **no ACTION REQUIRED and no WATCH — "Every prescribed session type has been trained at
+  least once."** Window 10 Nov – 1 Dec: **ski 5 / 4, short by 1** (today is the fifth) · row 0
+  prescribed / **2 done (unprescribed)** · **hyrox 1 / 1 on track** · **strength 4 / 5 on track** ·
+  **cycle 1 / 4 on track** · **tennis 1 / 6 on track** · **run 7 / 6, short by 1**.
+  `check_plan.py` exited **0** both before and after today's edit. Benchmarks already due: 12 Nov
+  NOTHING LOGGED (historical, week closed, leaves the window on 3 Dec) · 21 Nov type match,
+  resolved · 27 Nov type match, resolved by the 28 Nov decision. Next 14d: **Fri 4 Dec** and, after
+  this edit, **Fri 11 Dec** — both on a weekday he trains (27 Nov's threshold run was a Friday), so
+  neither is at risk of deferral.
+- readiness: **HRV 64 against a baseline of 56 — 8ms OVER.** `hrvBaseline` **rose 53 → 56**, its
+  first rise since 62 → 56 → 54 → 51 → 53 → 53, so the first limb of yesterday's trigger (three
+  consecutive falls) is not merely unfired, it moved the other way. Sleep **475min**: deep **96**,
+  REM **39**, light **340**, awake 17 — duration fine, **architecture the worst of the fortnight**
+  at **71.6% light against a 21-day mean of 50.8%**, and the single most light-dominated night in
+  the window. **RHR 47 — the first reading above 46 in 31 days**, against a 21-day range of
+  **36–43, mean 40.1** excluding today. SpO2 97, resp 12.0 — both normal. 180 daily / 179 sleep
+  rows, contiguous. LAST_RUN and LAST_DATA both **2026-12-01T07:07:00Z** against TODAY 2026-12-01 —
+  **sync healthy, 0h old**. Engine, read live off the committed file: readiness **6/10**, TSB
+  **−11.27** (from −17.98, −18.81, −22.79, −25.56 — a **fifth** consecutive rise), ATL **49.68**
+  (down 7.65 in a day from 57.33), CTL **38.42**, `consecutiveHard` **0**, `daysSinceRest` **0**,
+  **`forceRest` FALSE**, **`easeHard` FALSE** (`easeWhy` null), `scale` **1.0**, `unplanned7`
+  **99**. Week 13, day two: `doneTrimp` **0** — nothing trained yet this week — `remainingPlanned`
+  **487**, band 440–580, mid 510, `over` false, `under` false, `trimmedBy` **0**, **`adjustments`
+  EMPTY**.
+- decision: **CHANGED — week 14 (Dec 7–13) written into `SCHEDULE`, which ended at Sun 6 Dec.**
+  Seven new day objects, six prescribed sessions, priced at **437**. Week 13 is byte-identical,
+  `git diff --numstat` reads **9 insertions, 0 deletions**, no band or note moved, and `RACE`,
+  `PREV_RACE`, `STATION_TARGETS`, `RACE_BUDGET` and `RACE_GAINS` are untouched.
+- why: **`SCHEDULE`'s last day object was 2026-12-06, so on Mon 7 Dec `plan.today` is `NULL` and
+  `plan.governor` is `null` — the whole adaptive layer goes blank — and five dates already inside
+  `calendar_sync.py`'s live 10-day horizon (7–11 Dec) had no day object for it to patch, so tennis
+  he has already booked for next week could not reach the plan.** Both simulated against the
+  committed file before editing (§1). Secondary, and the reason week 14 progresses nothing: **all
+  four of week 13's rungs are still unproven as of this morning** (§3).
+- watching: **yesterday's RHR limb, which fires literally on 47 and which I am declining and
+  repairing** — in his entire record, all **ten** RHR readings above 46 since 1 Oct came on nights
+  with ≥68% light sleep and **not one** came on a normal-architecture night (§2); **the band
+  ceiling**, unchanged, trigger still dated 14 Dec (§4); **the ski 1000m benchmark, four months
+  stale** — 3:54 from 28 Jul prices every ski rung in this block and should be re-tested in week
+  15, pre-registered (§5); **lower-body strength, unprescribed for 12 days** with a dated condition
+  (§6); **row at 0 prescribed / 2 done**, him defending a top-11.4% strength for free, still
+  correctly unprescribed.
+
+### 1. The finding: the written plan runs out on Sunday, again
+This is the same mechanical failure the 24 Nov entry caught one week earlier in the cycle, and it is
+the reason that entry exists. `SCHEDULE`'s last week was `{ week:13, label:"Nov 30–Dec 6" }` and its
+last day object was `2026-12-06`. Today is Tuesday of week 13.
+
+Simulated by setting `TODAY = "2026-12-07"` and running `adaptPlan` against the committed file,
+unedited, through an esbuild bundle of `src/App.jsx` with React stubbed:
+
+```
+TODAY 2026-12-07
+today day: NULL
+governor:  null
+```
+
+Not a degraded plan — **no plan**. `todayDay` resolves through
+`weeks.flatMap(...).find(d => d.date === TODAY)`, returns `undefined`, coerces to `null`; `wkIdx`
+is −1 and the governor collapses. On Monday morning the Today tab would have had nothing to show,
+six days before the end of Base II.
+
+The second half is `calendar_sync.py`. Its `patch()` rewrites `cal:true` tennis lines **inside
+existing day objects** — `DAY` is a regex over `{ date:"…", dow:"…", label:"…", sessions:[…] }`, and
+a date with no day object is simply not matched, so a booked fixture has nowhere to land. With
+`HORIZON_DAYS = 10` the live horizon this morning runs to **11 Dec**. Before the edit, five of those
+eleven dates (7–11 Dec) had no day object. After it, all eleven do:
+
+```
+day objects matched: 99
+in-horizon dates with a day object: 2026-12-01 … 2026-12-11   (11 of 11)
+```
+
+That is also why week 14 carries **no tennis lines of my own**: `calendar_sync.py` writes those, and
+the rule is to leave `cal:true` lines alone. Week 14 therefore prices at **437 against a 440 floor
+and displays `under: true`** until the sync fills it — exactly as week 13 did, which opened at 410
+on 24 Nov and reached 487 once its fixtures arrived. Self-resolving, and recorded here so the next
+run does not read `under` as a hole to fill by hand.
+
+Verified after the edit, same simulation:
+
+```
+TODAY 2026-12-07
+today day: {"date":"2026-12-07","dow":"MON", …}
+governor:  {"weekNo":14,"label":"Dec 7–13","remainingPlanned":437,"over":false,"under":true, …}
+```
+
+### 2. The RHR limb fires on 47, and it is measuring the recording, not the athlete
+Yesterday's entry retired a 7-day-HRV-mean limb that fired on a 0.57ms arithmetic artifact, and
+replaced it with: *act if `hrvBaseline` falls on three consecutive days, or **any single RHR reading
+exceeds 46**. Prescribed action: drop Friday's fourth rep back to 3×2km at 14.3, and cut Wednesday's
+brick to a Z2 run of the same duration.*
+
+The first limb did not fire — the baseline **rose**, 53 → 56. **The second fires: RHR is 47.** I am
+not firing it, and I owe this file the same standard of proof yesterday's entry set for declining
+its own trigger.
+
+Every RHR reading above 46 in the record since 1 Oct, with the night that produced it:
+
+| date | RHR | light % of sleep | HRV that morning |
+|---|---|---|---|
+| 2 Oct | 54 | 75.3% | 71 |
+| 3 Oct | 62 | 79.0% | 43 |
+| 10 Oct | 47 | 78.8% | 83 |
+| 14 Oct | 47 | 72.7% | 84 |
+| 15 Oct | 68 | 91.0% | 31 |
+| 16 Oct | 51 | 89.9% | 88 |
+| 17 Oct | 50 | 68.0% | 78 |
+| 24 Oct | 53 | 74.8% | 80 |
+| 31 Oct | 54 | 70.7% | 72 |
+| **1 Dec** | **47** | **71.6%** | **64** |
+
+**Ten for ten above 68% light sleep. Not one RHR reading above 46 has ever occurred on a
+normal-architecture night** — the complementary cell of that table is empty, across 62 nights since
+1 Oct. `corr(light %, RHR)` over those 62 nights is **+0.629**.
+
+Both numbers come out of the same overnight recording, so this is what it looks like when a night
+of fragmented, light-dominated sleep inflates the resting figure. Today's 71.6% is the highest
+light fraction in the 21-day window, and HRV on the same recording came in **8ms over baseline**.
+An elevated RHR arriving *with* elevated HRV is the signature of a bad recording; accumulating
+strain drives them apart, not together.
+
+Everything that measures the athlete rather than the night points the other way:
+
+| | 27 Nov | 28 Nov | 29 Nov | 30 Nov | **1 Dec** |
+|---|---|---|---|---|---|
+| HRV | 42 | 58 | 52 | 78 | **64** |
+| `hrvBaseline` | 54 | 51 | 53 | 53 | **56** |
+| TSB | — | −22.79 | −18.81 | −17.98 | **−11.27** |
+| ATL | — | — | — | 57.33 | **49.68** |
+
+Baseline rising for the first time in the series. TSB up five mornings running. ATL down 7.65 points
+in a day. Yesterday's written full-rest day **honoured — zero activities logged on 30 Nov** — so
+`daysSinceRest` and `consecutiveHard` are both 0, and `doneTrimp` for week 13 is 0. `easeHard` is
+false, `forceRest` is false, `scale` is 1.0, `adjustments` is empty.
+
+Firing the limb would mean **cutting both key sessions of the block — Friday's fourth rep and
+Wednesday's brick — on the second day of a week in which he has trained nothing, on a single RHR
+point that in his data has never once meant strain.** That is the same malfunction shape yesterday
+caught, from the other limb. It also costs nothing to decline: `adaptPlan` caps intensity on its
+own if HRV drops 10ms under baseline, sleep falls below 360min or readiness hits 3, and Friday's
+benchmark is three days out, so tomorrow's run or the engine itself can still react.
+
+**Repaired limb, for tomorrow and after.** Keep `hrvBaseline` falling three consecutive days. Replace
+the bare RHR test with one that can tell the two cases apart: act if **a single RHR reading exceeds
+46 on a night whose light fraction is under 68%** — the cell that has been empty for 62 nights, so
+filling it is genuinely new information — or if **RHR exceeds 46 on two consecutive mornings**,
+whatever the architecture, since a recording artifact does not repeat and a trend does. Prescribed
+action unchanged.
+
+SpO2 97 and resp 12.0 are both normal, which is the check worth stating against the illness reading
+of a single raised RHR. If deep sleep stays under ~110min and RHR stays above 46 tomorrow, the
+second clause fires and the action is taken without further deliberation.
+
+### 3. Why week 14 holds every rung instead of progressing one
+Week 14 is a deliberate repeat of week 13's shape with every number held. That is not inertia — it
+is that **not one of week 13's four rungs has been attempted yet this morning**, and the block's
+own history says writing a rung ahead of its evidence is how a line stops landing.
+
+| rung | last evidence | week 13 asks | week 14 |
+|---|---|---|---|
+| Tue ski | 24 Nov, 3×1000m at **248 / 248 / 246s** = 2:04 / 2:04 / **2:03**, 90s rest, damper 4, **RPE 8** | 4×1000m at 2:05 | **held at 4×1000m** |
+| Wed brick | 25 Nov, rounds logged run 260s → ski 122s, 290 → 124, 290 → 124, **RPE 9** | 4× (1km 4:45 → 500m ski 2:02) | **held at 4 rounds** |
+| Fri KEY RUN | 27 Nov, 3×2km treadmill at threshold, 90s rest, 44:25 for 8.37km — 14.5 asked, **14.3 delivered**, as on 21 Nov | 4×2km at 14.3 | **held at 4×2km** |
+| Sun long run | 1h10 asked 3×, landed **3×** (70:05, 72:53, 71:03); 1h15 asked 4×, landed **0** | 1h10 | **held at 1h10** |
+
+The brick is the clearest case against escalation: the fourth round was logged empty at **RPE 9**,
+and the ski slid 2:02 → 2:04 → 2:04 across the three that happened. Five rounds would be a line he
+cannot finish. The ski is RPE 8 at three reps, so the fourth is already the step. And the long run
+was stepped back to 1h10 *yesterday* on explicit evidence; writing 1h15 into week 14 would reverse
+a one-day-old decision on no new data.
+
+**Pre-registered promotion branches, so tomorrow does not re-derive them.** Each depends only on a
+session already written into week 13:
+
+- **If 1 Dec's ski logs four reps at 2:05/500m or better** → Tue 8 Dec becomes
+  `Ski 26min · 5×1000m at 2:05/500m · 90s gap`. If it logs three, or the split fades past 2:07,
+  week 14 stands.
+- **If 2 Dec's brick logs four rounds with the ski at 2:02–2:04** → Wed 9 Dec tightens the ski to
+  `500m ski 2:00`, rounds unchanged. Rounds do not go to five this block.
+- **If 4 Dec logs four clean 2km reps at 14.3kmh** → Fri 11 Dec becomes `5×2km at 14.3kmh / 4:12 ·
+  1h05 all in`, which is what the Base II note already commits to ("the rep count climbs instead of
+  the speed"). If the fourth rep fades, 11 Dec stands as the repeat.
+- **If 6 Dec logs 1h10 or more** → Sun 13 Dec keeps 1h10 but adds quality rather than duration:
+  `Long run 1h10 · last 15min at race pace`. Duration is the lever that has failed four times;
+  intensity inside a proven duration is the one from the session library that has not been tried.
+
+### 4. The band question: unchanged, and the trigger is still dated
+Asked directly every morning, so the measurement rather than an impression. Base II opened 9 Nov
+with 440–580, midpoint 510:
+
+| week | delivered TRIMP | band | position |
+|---|---|---|---|
+| Nov 9–15 | 465 | 440–580 | 25 over the floor |
+| Nov 16–22 | 474 | 440–580 | 34 over the floor |
+| Nov 23–29 | **454** | 440–580 | 14 over the floor |
+| Nov 30–Dec 6 | in progress, priced 487 | 440–580 | — |
+
+Mean of the three closed weeks **464**, every one in the bottom quarter of its own band, ceiling
+never approached. Yesterday's reasoning holds unchanged and I am not re-litigating it: the governor
+only trims when projected exceeds `hi`, so an unreached ceiling is inert and costs nothing, while
+lowering `hi` to 540 would start it trimming the very sessions this block is built on once tennis
+lands heavy. **Trigger, carried forward verbatim: if weeks 13 and 14 both close below 480 while
+their written plans price above 510, that is five consecutive weeks of the same finding and the band
+comes to 440–540. That needs 14 Dec's data.** Week 14 prices at 437 before tennis, so the "priced
+above 510" clause will be judged on the post-`calendar_sync` figure, not this one.
+
+### 5. The ski benchmark is four months old, and it prices the whole block
+Worth stating plainly because it is the one thing in the ski prescription that nothing in this block
+has tested. **His 1000m ski benchmark is 3:54, set fresh on 28 Jul.** It priced Athens at 4:08; he
+raced 4:18. Every rung since has been written against it — 2:14 on 13 Nov, 2:10 on 17 Nov, 2:04 on
+24 Nov, 2:05 asked today — and ski is his **weakest element against the field at top 29.8%**, the
+standing #1 priority.
+
+No fresh 1000m ski TT has been logged in Base II. The skill's own guidance is a fresh TT "at block
+start only", and Base II ends **20 Dec**, with Holiday Deload 21 Dec – 3 Jan and Specificity Build
+opening 4 Jan. **Week 15 (14–20 Dec) is the last week that can carry it before the deload**, and a
+TT there also sets the number the Specificity Build rungs will be priced against.
+
+**Pre-registered, not written today:** when week 15 is authored — next Tuesday, 8 Dec, by this
+cadence — it carries a fresh 1000m ski TT in place of that week's interval set, on the Tuesday gym
+trip, worded as a TT and not a target split. I am not writing it into week 14 instead: a TT must be
+reasonably fresh, week 14's Tuesday is behind the court, and one new week per morning is the change.
+
+### 6. What I deliberately left alone
+- **All of week 13, byte-identical.** He is two days into it with `doneTrimp` 0 and the engine asking
+  for nothing — `adjustments` empty, `over` and `under` both false, `trimmedBy` 0. Rewriting a week
+  he is partway through needs a physiological reason; §2 is the argument that today does not supply
+  one.
+- **Sat 12 Dec left empty**, matching Sat 5 Dec and Sat 28 Nov. Week 14 already prices at 437 before
+  tennis and week 12 absorbed 99–109 of unplanned load. I am not filling a day to make a band read
+  better.
+- **The weekday of every session.** The week is a checklist since 11 Nov and `adherence.py` shows no
+  session type missing, so there is nothing to chase around the week. Week 14 copies week 13's
+  weekdays because the shape works, not because the days matter.
+- **Lower-body strength, unprescribed.** Last logged **19 Nov** (Squat 80 · RDL 90 · Lunges 40), 12
+  days ago, and before that 6 Nov — he runs it himself on roughly a fortnightly cycle without being
+  asked, and `adherence.py` reads strength **4 / 5, on track**, because it does not split upper from
+  lower. It supports sandbag lunge (top 15.2%) and sled push (top 15.1%), both mid-field, neither a
+  priority. The Base II note's own promise is that everything beyond the two targets is his.
+  **Condition: if no lower-body session appears by 13 Dec — 24 days — week 15 carries one, on the
+  Tuesday gym trip, replacing the upper lift that week.**
+- **Row at 0 prescribed / 2 done.** Top 11.4% at Athens, so a strength being defended for free. Still
+  correctly unprescribed; prescribing it would spend a line on something already happening.
+- **TAPER_PLAN notes.** The Base II note is two sentences, is about the threshold reps and the ski
+  held off running legs, and neither moved today. Week 14's rungs are exactly what it already
+  describes, so it needed no touch. The Base I note is longer than two sentences; that phase ended
+  8 Nov and the rule applies to a note I touch.
+- **`RACE`, `PREV_RACE`, `STATION_TARGETS`, `RACE_BUDGET`, `RACE_GAINS`** — no race added, no result
+  known, no target moved. Copenhagen is **116 days** out.
+- **The 12 Nov "NOTHING LOGGED" benchmark.** Its week is closed, it cannot be resolved retroactively,
+  and it leaves the 21-day window on 3 Dec.
+- **Weeks 1–12 and every closed week.** Not rewritten, not shortened.
+
+### 7. Verification before pushing
+- `python3 check_plan.py` → **exit 0**, "plan lines OK (text ≤ 60, why ≤ 120, from 2026-11-09)", both
+  before and after the edit. Every new line measured directly: `text` **36–55**, `why` **50–87**,
+  caps 60 / 120. No line contains a standalone "or" (`isOptionalLine` tests `/\bOR\b/i`, so a stray
+  "or" would halve the session's priced load).
+- `npm run build` → **clean**, "✓ built in 1.26s", both pages emitted (`main-DzYt5-KC.js`,
+  `log-r3zNAdds.js`). `npm ci` was needed first in this container and left `package-lock.json`
+  untouched; `git status` shows `src/App.jsx` as the only modified file.
+- **Patch-anchor assertions** (gotcha 14), all eleven: TODAY, LAST_RUN, LAST_DATA, hrvBaseline,
+  daily, sleep, weight, nutrition, body, CSV_DATA, HYROX_DATA — **all present**.
+- **`update.patch()` round-trip** against a copy of the real `src/App.jsx` in the scratchpad, module
+  body (lines 1–1099, above `# ── Main ──`) imported with `-I` from a separate driver directory:
+  **0 failures.** INSERT of a new day (2 Dec) — daily **180 → 181**, sleep **179 → 180**, CSV
+  **422 → 423**, both arrays sorted with no duplicates, **every wellness row keeps its 4-space
+  indent** (gotcha 2), weight upserted inside its own array span with **`vo2max` byte-identical**
+  (gotcha 4). REFRESH of an existing day (28 Nov) — daily stays 181 and sleep 180, the row
+  **replaced in place and not deleted**, `hrv:59` present, indent held. **`SCHEDULE` and
+  `TAPER_PLAN` byte-identical through both patches, week 14 and its 13 Dec day object intact
+  afterwards.** (`wellness['weight']` is a `(date, kg)` tuple, not a float — my first driver passed
+  a bare float and `patch()` raised on the unpack; the bug was in the driver, confirmed against
+  `update.py` line 815.)
+- **`calendar_sync.py` reachability**, the second half of §1: its `DAY` regex matches **99** day
+  objects after the edit, and **all 11** dates in the live horizon (1–11 Dec) now have one, against
+  6 of 11 before.
+- **`adaptPlan` at `TODAY = "2026-12-07"`**, simulated both ways (§1): `null` governor before,
+  week 14 with `remainingPlanned` 437 after.
+- `git diff --numstat src/App.jsx` → **9 insertions, 0 deletions**, the seven day objects and the
+  week wrapper, nothing else.
+- `python3 adherence.py --days 21` → verdicts unchanged, no new flag, no line over the cap; the only
+  difference is **Fri 11 Dec** joining the next-14-days benchmark list, on a Friday he trains.
+
+### 8. Consecutive no-change runs preceding this one
+**Zero.** 30 Nov CHANGED (the long run off 1h15), 29 Nov NO CHANGE, 28 Nov CHANGED (the benchmark
+and the phase note). The passivity check does not bite. What is worth recording instead is that
+**both of the last two mornings have had a dated trigger fire and be declined on the data** — the
+7-day HRV mean on 30 Nov, the bare RHR test today — and in both cases the decline came with a
+repaired limb rather than a renewal. Two in a row is the point at which that pattern deserves
+naming: the limbs are being written from single mornings and tested against a record of 62 nights,
+and they keep failing on specificity. The limb in §2 is the first one written from the record
+instead of from a morning, and it has an empty cell to fill before it can fire.
+
+
 ## 2026-11-30
 - adherence: **no ACTION REQUIRED and no WATCH — "Every prescribed session type has been trained at
   least once."** Window 9–30 Nov: **ski 4 / 4 on track** · row 0 prescribed / **2 done

@@ -1845,6 +1845,15 @@ const SCHEDULE = [
     { date:"2026-12-05", dow:"SAT", label:"Dec 5", sessions:[] },
     { date:"2026-12-06", dow:"SUN", label:"Dec 6", sessions:[{type:"plan",text:"Long run 1h10 · conversational, indoors is fine",why:"1h10 landed all three times it was asked — 70:05, 72:53, 71:03 — while 1h15 is nought for four."}] },
   ]},
+  { week:14, label:"Dec 7–13", theme:"Base II · Threshold", days:[
+    { date:"2026-12-07", dow:"MON", label:"Dec 7", sessions:[{type:"rest",text:"Full rest · zero logged, not even the commute",why:"A commute is enough to stop this counting as rest."}] },
+    { date:"2026-12-08", dow:"TUE", label:"Dec 8", sessions:[{type:"plan",text:"Ski 21min · 4×1000m at 2:05/500m · 90s gap",why:"2:04 held for three reps at RPE 8 on 24 Nov — the rep count is the step, not the split."},{type:"plan",text:"Gym 40min · upper lift + sled pull 8×25m",why:"If the trip slides to another day, take the ski and the sled with it."}] },
+    { date:"2026-12-09", dow:"WED", label:"Dec 9", sessions:[{type:"plan",text:"Compromised brick 50min · 4× (1km 4:45 → 500m ski 2:02)",why:"The ski slid 2:02 → 2:04 across rounds on 25 Nov; hold 2:02 to the last one."}] },
+    { date:"2026-12-10", dow:"THU", label:"Dec 10", sessions:[{type:"rest",text:"Day off · nothing heavy for the legs",why:"A heavy leg session here caps tomorrow's reps at Z2 before you start."}] },
+    { date:"2026-12-11", dow:"FRI", label:"Dec 11", sessions:[{type:"plan",text:"⏱ KEY RUN · 4×2km at 14.3kmh / 4:12 · 55min all in",why:"14.3 is the pace that held twice at three reps; the count climbs, the split does not."}] },
+    { date:"2026-12-12", dow:"SAT", label:"Dec 12", sessions:[] },
+    { date:"2026-12-13", dow:"SUN", label:"Dec 13", sessions:[{type:"plan",text:"Long run 1h10 · conversational, indoors is fine",why:"1h10 has landed every time it was asked — 70:05, 72:53, 71:03."}] },
+  ]},
 ];
 
 
