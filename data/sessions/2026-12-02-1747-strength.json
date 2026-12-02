@@ -4,9 +4,9 @@
   "kind": "strength",
   "activity": "Strength",
   "start": "2026-12-02T17:47:18+02:00",
-  "end": "2026-12-02T17:58:05+02:00",
-  "feel": null,
-  "rpe": null,
+  "end": "2026-12-02T18:52:45+02:00",
+  "feel": 50,
+  "rpe": 6,
   "notes": "",
   "title": "",
   "template": "Upper body",
@@ -47,15 +47,59 @@
       "sets": [
         {
           "kg": null,
-          "n": null
+          "n": 10
         },
         {
           "kg": null,
-          "n": null
+          "n": 8
         },
         {
           "kg": null,
-          "n": null
+          "n": 8
+        },
+        {
+          "kg": null,
+          "n": 9
+        }
+      ]
+    },
+    {
+      "name": "Bench press",
+      "cat": "BENCH_PRESS",
+      "gname": "BARBELL_BENCH_PRESS",
+      "unit": "reps",
+      "sets": [
+        {
+          "kg": 80,
+          "n": 4
+        },
+        {
+          "kg": 80,
+          "n": 4
+        },
+        {
+          "kg": 80,
+          "n": 4
+        }
+      ]
+    },
+    {
+      "name": "Barbell row",
+      "cat": "ROW",
+      "gname": "BARBELL_ROW",
+      "unit": "reps",
+      "sets": [
+        {
+          "kg": 50,
+          "n": 13
+        },
+        {
+          "kg": 50,
+          "n": 13
+        },
+        {
+          "kg": 50,
+          "n": 14
         }
       ]
     },
@@ -66,16 +110,177 @@
       "unit": "reps",
       "sets": [
         {
+          "kg": 6,
+          "n": 100
+        }
+      ]
+    },
+    {
+      "name": "Crunch",
+      "cat": "CRUNCH",
+      "gname": "CRUNCH",
+      "unit": "reps",
+      "sets": [
+        {
           "kg": null,
-          "n": null
+          "n": 100
         }
       ]
     }
   ],
   "status": {
-    "state": "pending",
+    "state": "applied",
     "errors": 0,
-    "message": "waiting for the Garmin activity"
+    "message": "ok",
+    "before": {
+      "name": "Strength",
+      "description": "",
+      "distance": 0.0,
+      "duration": 3873.403,
+      "rpe": null,
+      "feel": null,
+      "sets": [
+        {
+          "exercises": [
+            {
+              "category": "UNKNOWN",
+              "name": null,
+              "probability": 98.828125
+            }
+          ],
+          "duration": 3340.108,
+          "repetitionCount": null,
+          "weight": null,
+          "setType": "ACTIVE",
+          "startTime": "2026-12-02T15:46:53.0",
+          "wktStepIndex": null,
+          "messageIndex": 0,
+          "minimalViableThreshold": null,
+          "avgConcentricMeanVelocity": null,
+          "maxConcentricMeanVelocity": null,
+          "avgEccentricMeanVelocity": null,
+          "maxEccentricMeanVelocity": null,
+          "avgConcentricPeakVelocity": null,
+          "maxConcentricPeakVelocity": null,
+          "avgEccentricPeakVelocity": null,
+          "maxEccentricPeakVelocity": null,
+          "avgMeanPropulsiveVelocity": null,
+          "maxMeanPropulsiveVelocity": null,
+          "avgConcentricMeanPower": null,
+          "maxConcentricMeanPower": null,
+          "avgConcentricPeakPower": null,
+          "maxConcentricPeakPower": null,
+          "avgConcentricDuration": null,
+          "maxConcentricDuration": null,
+          "avgEccentricDuration": null,
+          "maxEccentricDuration": null,
+          "avgConcentricRom": null,
+          "maxConcentricRom": null
+        },
+        {
+          "exercises": [],
+          "duration": 1.183,
+          "repetitionCount": null,
+          "weight": null,
+          "setType": "REST",
+          "startTime": "2026-12-02T16:42:33.0",
+          "wktStepIndex": null,
+          "messageIndex": 1,
+          "minimalViableThreshold": null,
+          "avgConcentricMeanVelocity": null,
+          "maxConcentricMeanVelocity": null,
+          "avgEccentricMeanVelocity": null,
+          "maxEccentricMeanVelocity": null,
+          "avgConcentricPeakVelocity": null,
+          "maxConcentricPeakVelocity": null,
+          "avgEccentricPeakVelocity": null,
+          "maxEccentricPeakVelocity": null,
+          "avgMeanPropulsiveVelocity": null,
+          "maxMeanPropulsiveVelocity": null,
+          "avgConcentricMeanPower": null,
+          "maxConcentricMeanPower": null,
+          "avgConcentricPeakPower": null,
+          "maxConcentricPeakPower": null,
+          "avgConcentricDuration": null,
+          "maxConcentricDuration": null,
+          "avgEccentricDuration": null,
+          "maxEccentricDuration": null,
+          "avgConcentricRom": null,
+          "maxConcentricRom": null
+        },
+        {
+          "exercises": [
+            {
+              "category": "UNKNOWN",
+              "name": null,
+              "probability": 98.828125
+            }
+          ],
+          "duration": 208.043,
+          "repetitionCount": null,
+          "weight": null,
+          "setType": "ACTIVE",
+          "startTime": "2026-12-02T16:42:34.0",
+          "wktStepIndex": null,
+          "messageIndex": 2,
+          "minimalViableThreshold": null,
+          "avgConcentricMeanVelocity": null,
+          "maxConcentricMeanVelocity": null,
+          "avgEccentricMeanVelocity": null,
+          "maxEccentricMeanVelocity": null,
+          "avgConcentricPeakVelocity": null,
+          "maxConcentricPeakVelocity": null,
+          "avgEccentricPeakVelocity": null,
+          "maxEccentricPeakVelocity": null,
+          "avgMeanPropulsiveVelocity": null,
+          "maxMeanPropulsiveVelocity": null,
+          "avgConcentricMeanPower": null,
+          "maxConcentricMeanPower": null,
+          "avgConcentricPeakPower": null,
+          "maxConcentricPeakPower": null,
+          "avgConcentricDuration": null,
+          "maxConcentricDuration": null,
+          "avgEccentricDuration": null,
+          "maxEccentricDuration": null,
+          "avgConcentricRom": null,
+          "maxConcentricRom": null
+        },
+        {
+          "exercises": [],
+          "duration": 324.069,
+          "repetitionCount": null,
+          "weight": null,
+          "setType": "REST",
+          "startTime": "2026-12-02T16:46:02.0",
+          "wktStepIndex": null,
+          "messageIndex": 3,
+          "minimalViableThreshold": null,
+          "avgConcentricMeanVelocity": null,
+          "maxConcentricMeanVelocity": null,
+          "avgEccentricMeanVelocity": null,
+          "maxEccentricMeanVelocity": null,
+          "avgConcentricPeakVelocity": null,
+          "maxConcentricPeakVelocity": null,
+          "avgEccentricPeakVelocity": null,
+          "maxEccentricPeakVelocity": null,
+          "avgMeanPropulsiveVelocity": null,
+          "maxMeanPropulsiveVelocity": null,
+          "avgConcentricMeanPower": null,
+          "maxConcentricMeanPower": null,
+          "avgConcentricPeakPower": null,
+          "maxConcentricPeakPower": null,
+          "avgConcentricDuration": null,
+          "maxConcentricDuration": null,
+          "avgEccentricDuration": null,
+          "maxEccentricDuration": null,
+          "avgConcentricRom": null,
+          "maxConcentricRom": null
+        }
+      ]
+    },
+    "garmin_id": "25269876800",
+    "hash": "e4e2d876738c",
+    "applied_at": "2026-12-02T16:53:01+00:00"
   },
-  "received": "2026-12-02T15:58:18+00:00"
+  "received": "2026-12-02T16:52:59+00:00"
 }
