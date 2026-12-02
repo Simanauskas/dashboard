@@ -72,6 +72,291 @@ and never once done.
 
 ---
 
+## 2026-12-02
+- adherence: **no ACTION REQUIRED and no WATCH — "Every prescribed session type has been trained at
+  least once."** Window 11 Nov – 2 Dec: **ski 6 / 5, short by 1** · row 0 prescribed / **2 done
+  (unprescribed)** · **hyrox 1 / 1 on track** · **strength 4 / 5 on track** · **cycle 1 / 4 on
+  track** · tennis 0 prescribed / **7 done (unprescribed)** · **run 7 / 6, short by 1**.
+  `check_plan.py` exited **0** both before and after today's edit. Benchmarks already due: 12 Nov
+  NOTHING LOGGED (historical, week closed) · 21 Nov type match, resolved · 27 Nov type match,
+  resolved by the 28 Nov decision. Next 14d: **Fri 4 Dec** and **Fri 11 Dec** — both Fridays, and
+  27 Nov's threshold run was a Friday, so neither is at risk of deferral.
+- readiness: **HRV 57 against a baseline of 55 — 2ms OVER.** `hrvBaseline` fell **56 → 55**, so the
+  three-consecutive-falls limb is at **one of three**. Sleep **456min** (21-day mean 459): deep
+  **142**, REM **98**, light **216**, awake **0** — **light 47.4% against a 21-day mean of 51.8%**,
+  i.e. a normal-to-good architecture night and a complete reversal of yesterday's 71.6%. **RHR 43 —
+  back inside the 38–46 range**, 21-day range 36–47, mean 40.5. SpO2 98, resp 11.0. 181 daily / 180
+  sleep rows, contiguous. LAST_RUN and LAST_DATA both **2026-12-02T07:07:00Z** against TODAY
+  2026-12-02 — **sync healthy, 0h old**. Engine, read live off the committed file through an esbuild
+  bundle of `src/App.jsx` with React stubbed: readiness **6/10**, TSB **−14.81** (from −11.27 — the
+  first fall after five rises, and simply yesterday's training landing), ATL **53.69** (up from
+  49.68), CTL **38.89**, `consecutiveHard` **1**, `daysSinceRest` **1**, **`forceRest` FALSE**,
+  **`easeHard` FALSE** (`easeWhy` null), `scale` **1.0**, `unplanned7` **153** (from 99). Week 13,
+  day three: `doneTrimp` **95**, `remainingPlanned` **363**, `projected` **458**, band 440–580, mid
+  510, `over` false, `under` false, `trimmedBy` **0**, **`adjustments` EMPTY**.
+- decision: **CHANGED — one line, in a week he has not started. Tue 8 Dec's ski advances from
+  `Ski 21min · 4×1000m at 2:05/500m · 90s gap` to `Ski 26min · 5×1000m at 2:05/500m · 90s gap`**,
+  with its `why` rewritten to quote the reps that earned it. Text **42** characters, `why` **86**.
+  `git diff --numstat` reads **1 insertion, 1 deletion** in `src/App.jsx` and nothing else; week 13
+  is byte-identical, no band or note moved, and `RACE`, `PREV_RACE`, `STATION_TARGETS`,
+  `RACE_BUDGET` and `RACE_GAINS` are untouched.
+- why: **the promotion branch the 1 Dec entry pre-registered fired exactly as written.** Its
+  condition was "if 1 Dec's ski logs four reps at 2:05/500m or better → Tue 8 Dec becomes `Ski 26min
+  · 5×1000m at 2:05/500m · 90s gap`". He skied **4×1000m at 244 / 245 / 242 / 246s — 2:02 / 2:02 /
+  2:01 / 2:03 per 500m**, 90s rest, damper 4, **RPE 8**, against an ask of 2:05. Four reps, all
+  four inside the ask, **23s of total margin**, no fade, and the same RPE 8 he reported at three
+  reps (§1).
+- watching: **the three-falls baseline limb, now at one of three** (56 → 55); **the repaired RHR
+  limb, which resolved in my favour overnight** — 47 on a 71.6%-light night, 43 on a 47.4%-light
+  night, exactly as §2 of yesterday's entry predicted (§2); **the band ceiling**, unchanged, trigger
+  still dated **14 Dec** (§4); **the ski 1000m benchmark, still four months stale**, pre-registered
+  for week 15 and to be written on 8 Dec (§6); **lower-body strength, now 13 days unprescribed**,
+  condition still dated 13 Dec (§6); **1 Dec's nutrition row, which is almost certainly a mis-logged
+  MFP entry** — 536g of protein against a 29-day max of 218 — and which only he can fix, in
+  MyFitnessPal, not here (§5).
+
+### 1. The ski earned its fifth rep, and the watch corroborates the count
+The whole case for today's edit is one session, so it is worth laying out the evidence rather than
+the conclusion.
+
+`data/sessions/2026-11-25-2048-skierg.json`, `status.state` **applied**, Garmin activity
+**25260333201**:
+
+| rep | 1000m | per 500m | vs the 2:05 ask |
+|---|---|---|---|
+| 1 | 244s | **2:02.0** | −6s |
+| 2 | 245s | **2:02.5** | −5s |
+| 3 | 242s | **2:01.0** | −8s |
+| 4 | 246s | **2:03.0** | −4s |
+
+Mean **244.25s**, i.e. **2:02.1/500m** against an ask of 2:05 — **5.75s per rep, 23s across the
+set**. Rest 90s as written, damper 4, **RPE 8**, `feel` 50. The slowest rep was the last at 2:03 and
+the fastest was the third at 2:01, a 4s spread with the peak in the middle: that is not a fade
+curve, it is a set he was never in trouble in.
+
+**The rep count is corroborated independently of the log.** The `status.before` block records what
+Garmin itself had before the logger wrote anything — name `Ski-ERG`, distance **0.0** (the watch
+does not record ski distance), duration **1283.8s = 21:24**. Priced against the logged splits:
+
+| count | work + rest | recorded |
+|---|---|---|
+| 3 reps | 732 + 180 = 912s (15:12) | — |
+| **4 reps** | **976 + 270 = 1246s (20:46)** | **1283.8s (21:24)** ✓ |
+| 5 reps | 1220 + 360 = 1580s (26:20) | — |
+
+Four fits with 38s of faff; three and five are 6 and 5 minutes out. And the 24 Nov three-rep session
+recorded **16:01** against a 15:12 prediction on the same arithmetic, the same 49s of slack. So the
+count in the log is real, not a typo, and the watch agrees.
+
+Against that, escalating is the conservative move. 2:05 was written for four reps and he delivered
+2:02 for four; holding four would be asking for a set he has already beaten. Per the Base II note's
+own rule — *"the rep count climbs instead of the speed"* — the fifth rep is the step and the split
+stays at 2:05/500m, which is deliberately 3s per 500m slower than he just held, because the fifth
+rep is the new stress and nothing else should be.
+
+**Priced.** 5 × 244s + 4 × 90s = 1580s ≈ **26min**, which is the duration in the line, so the engine
+costs the session off the number it names. Simulated with `TODAY` forced to 2026-12-07:
+week 14's `remainingPlanned` moves **487 → 495** against a 440–580 band, mid 510 — `over` false,
+`under` false, `trimmedBy` 0. The edit costs **8 TRIMP**. Note that week 14 no longer reads
+`under: true`: `calendar_sync.py` added the Edvinas fixture to Tue 8 Dec overnight (and removed it
+from 1 Dec, where it had not been played), which is exactly the self-resolution yesterday's §1
+predicted and the reason it told this run not to read `under` as a hole to fill by hand.
+
+**The other three branches stay open, untouched.** The 2 Dec brick is *today* and unlogged, so
+Wed 9 Dec stands; Fri 4 Dec and Sun 6 Dec have not happened, so Fri 11 Dec and Sun 13 Dec stand.
+All three conditions carry forward from the 1 Dec entry verbatim.
+
+### 2. The RHR excursion closed overnight, and the repaired limb was right
+Yesterday's entry declined a trigger that fired literally on **RHR 47**, argued it was measuring a
+71.6%-light-sleep recording rather than the athlete, and replaced the bare test with two clauses:
+act if **RHR exceeds 46 on a night whose light fraction is under 68%**, or if **RHR exceeds 46 on
+two consecutive mornings**. It then committed to a dated check: *"if deep sleep stays under ~110min
+and RHR stays above 46 tomorrow, the second clause fires and the action is taken without further
+deliberation."*
+
+Tomorrow is today, and it did not:
+
+| | 30 Nov | **1 Dec** | **2 Dec** |
+|---|---|---|---|
+| RHR | 42 | **47** | **43** |
+| light % of sleep | 62.0% | **71.6%** | **47.4%** |
+| deep sleep | 115min | 96min | **142min** |
+| HRV | 78 | 64 | 57 |
+| `hrvBaseline` | 53 | 56 | **55** |
+
+RHR back to **43**, inside the 38–46 range. Deep sleep **142min**, well clear of the 110min clause
+and above the 21-day mean of 149 only by a little but nowhere near the failure it was watching for.
+Light fraction **47.4%**, the lowest of the last eight nights. Neither clause fires. The
+single-point excursion lasted exactly one recording and reversed the moment the architecture did,
+which is what §2 of yesterday's entry said it was.
+
+This is worth recording as a resolved prediction rather than a shrug, because the two entries
+together are now a test of the limb and not just an argument for it: the bare RHR>46 test would have
+cut both key sessions of the block on the second day of a week with zero training logged, and would
+have been wrong within 24 hours. **Both clauses carry forward unchanged.**
+
+The one thing genuinely drifting down is HRV itself — 78 → 64 → 57 over three mornings — and the
+baseline with it, 56 → 55. That is the first fall in the series and the three-falls limb is at one
+of three. It needs 4 Dec to fire, and Friday's benchmark is the session it would act on, so the
+timing is tight but not yet actionable. `easeHard` is false, `scale` is 1.0 and `adjustments` is
+empty, so the engine agrees there is nothing to do this morning, and it caps intensity on its own if
+HRV lands 10ms under baseline (i.e. at 45 or below) before Friday.
+
+### 3. Provenance: a session file named for a day it did not happen on
+Flagged because it nearly cost this run its evidence, and because the next cold session will trip
+over the same thing.
+
+The 1 Dec ski lives in **`data/sessions/2026-11-25-2048-skierg.json`** — a filename seven days off
+the session it contains. Its history is two commits **14 seconds apart**, both on 1 Dec:
+
+| commit | time | `start` | `garmin_id` |
+|---|---|---|---|
+| `9e018df` | 2026-12-01 19:26:28Z | 2026-11-25T20:48:07+02:00 | null |
+| `38a8e87` | 2026-12-01 19:26:42Z | **2026-12-01T20:48:00+02:00** | **25260333201** |
+
+So the logger submitted a draft whose `id` and `start` were carried over from a card opened on
+25 Nov at 20:48 — the same minute as `2026-11-25-2048-circuit.json`, that evening's brick — and the
+second write corrected `start` and attached the match. `match_sessions.py` does not rewrite `start`
+(it reads it, at lines 438 and 611), so the correction came from the phone, not the matcher.
+
+Two things follow, both verified rather than assumed:
+
+- **No data was lost.** The 25 Nov brick is a different file (`-circuit`), committed 30 Nov by a
+  sync run, and it is untouched. The 25 Nov-dated version of the ski file carried the *same* splits
+  as the 1 Dec version and `garmin_id: null`, so nothing real was overwritten — the first write was
+  simply the draft, 14 seconds stale.
+- **A session file's id and filename cannot be trusted as a date.** `start` and
+  `status.garmin_id` can. Yesterday's run was not misled, because both commits landed at 19:26 on
+  1 Dec, **twelve hours after its 07:07 firing** — it could not see either. A run firing between
+  19:26:28 and 19:26:42 would have read 4×1000m at 2:02 as a 25 Nov session and could have
+  concluded the brick's ski legs were a standalone set. Narrow, but it is the kind of thing that
+  only looks obvious afterwards.
+
+Nothing here is broken, nothing needs fixing, and none of it is in a file this Routine may edit. It
+is recorded so the next run reads `start`, not the filename.
+
+### 4. The band question: unchanged, and the trigger is still dated 14 Dec
+Asked every morning and measured rather than recalled. Base II opened 9 Nov at 440–580, mid 510.
+Figures below are `ana.weeklyTrimp` read off the committed file — exactly the series the LOAD tab
+draws:
+
+| week | delivered TRIMP | band | position |
+|---|---|---|---|
+| Nov 9–15 | 464 | 440–580 | 24 over the floor |
+| Nov 16–22 | 470 | 440–580 | 30 over the floor |
+| Nov 23–29 | 450 | 440–580 | 10 over the floor |
+| Nov 30–Dec 6 | in progress: 95 banked, **458 projected** | 440–580 | — |
+
+Mean of the three closed weeks **461**, every one in the bottom quarter of its own band, ceiling
+never approached in eleven weeks. **Trigger carried forward verbatim: if weeks 13 and 14 both close
+below 480 while their written plans price above 510, that is five consecutive weeks of the same
+finding and the band comes to 440–540. That needs 14 Dec's data.** Week 13 projects 458 and week 14
+prices at 495, so on today's numbers the first clause looks likely and the second does not — which
+is the honest reading and the reason the trigger needs both.
+
+**One correction to how this is measured, for the next run.** Yesterday's entry recorded these same
+three *closed* weeks as **465 / 474 / 454**; I measure **464 / 470 / 450**, a drift of 1–4 TRIMP on
+weeks that cannot change. It is not the data: `calcTRIMP(avgHR, durMin)` at `src/App.jsx:1427` is a
+pure function of those two arguments, and diffing `src/App.jsx` from yesterday's 07:07 commit
+(`ad6a4b0`) to HEAD shows **not one November CSV row changed** — only two 1 Dec activity rows, one
+nutrition row and the stamps. So the gap is in derivation, not in the underlying numbers. **The
+14 Dec band decision should be taken from one consistently-derived series: `ana.weeklyTrimp`, which
+is what the dashboard itself shows him.** The discrepancy is at most 4 TRIMP and changes no
+conclusion here, but a 480 threshold judged on numbers copied forward between entries is a threshold
+that can be crossed by arithmetic.
+
+### 5. 1 Dec's nutrition row is almost certainly a mis-logged MFP entry
+Not mine to edit — `HEALTH_DATA.nutrition` is machine-written by `mfp.py` — but it is a number on
+his dashboard that is wrong, and the fix is in MyFitnessPal:
+
+```
+{date:"2026-12-01",kcal:4434,protein:536,carbs:262,fat:138,fiber:5,goal:3148}
+```
+
+**536g of protein** is 7.1 g/kg at 75kg, against a 29-day mean of **172g** and a 29-day max of
+**218g** — 2.5× his highest day ever recorded here. kcal **4434** against a 29-day range of
+1703–3053. Fibre **5g** against a mean above 20. The macros are internally consistent with the
+calorie figure (536×4 + 262×4 + 138×9 = 4434), so MFP is adding up exactly what it was given: one
+entry went in at the wrong serving size or multiplier, and roughly 356g of phantom protein and
+~1700 kcal came with it.
+
+It matters mildly rather than urgently: it skews the Body tab's nutrition history, and `fuelPlan`
+reads recent intake, so one 4434-kcal day sits in whatever window that averages over. Thirty
+seconds in MyFitnessPal fixes it at the source and the next `mfp.py` run will carry the correction
+through. I have not touched the array.
+
+### 6. What I deliberately left alone
+- **All of week 13, byte-identical.** He is three days in, the engine is asking for nothing —
+  `adjustments` empty, `over` and `under` both false, `trimmedBy` 0, `scale` 1.0 — and today's
+  brick is the session the Wed 9 Dec branch turns on. Rewriting a week he is partway through needs a
+  physiological reason and §2 is the argument that today does not supply one.
+- **Today's brick line.** It is today's session, written on 1 Dec against 25 Nov's three rounds at
+  2:02/2:04/2:04. It stands exactly as authored; its branch resolves tomorrow.
+- **Weeks 14's other five prescribed lines**, including Wed 9 Dec, Fri 11 Dec and Sun 13 Dec, whose
+  promotion branches depend on sessions that have not happened yet. One new rung per morning, on
+  evidence that exists.
+- **Sat 12 Dec left empty**, matching Sat 5 Dec and Sat 28 Nov. Week 14 now prices 495 inside a
+  440–580 band; there is no hole to fill, and `unplanned7` is 153, so his own training is filling
+  more than the plan asks.
+- **The weekday of every session.** The week is a checklist since 11 Nov, `adherence.py` shows no
+  session type missing, and both upcoming benchmarks land on Fridays he demonstrably trains. Nothing
+  to chase around the week.
+- **The Edvinas tennis line on Tue 8 Dec** — `cal:true`, written by `calendar_sync.py` overnight.
+- **The ski 1000m benchmark, 3:54 from 28 Jul, four months stale.** It prices every ski rung in this
+  block and ski is still his weakest element against the field at **top 29.8%**. Pre-registration
+  carried forward unchanged: **week 15 (14–20 Dec) carries a fresh 1000m ski TT in place of that
+  week's interval set, written on 8 Dec when week 15 is authored** — the last week before the
+  21 Dec Holiday Deload, and the number the Specificity Build rungs from 4 Jan will be priced
+  against. Not written into week 14: a TT must be reasonably fresh, and week 14's Tuesday is behind
+  the court and now carries five reps.
+- **Lower-body strength, unprescribed, last logged 19 Nov** (Squat 80 · RDL 90 · Lunges 40) — **13
+  days**. He runs it himself on roughly a fortnightly cycle and `adherence.py` reads strength 4 / 5
+  on track because it does not split upper from lower. It supports sandbag lunge (top 15.2%) and
+  sled push (top 15.1%), both mid-field, neither a priority. **Condition unchanged: if no
+  lower-body session appears by 13 Dec — 24 days — week 15 carries one, on the Tuesday gym trip,
+  replacing that week's upper lift.**
+- **Row at 0 prescribed / 2 done.** Top 11.4% at Athens, a strength being defended for free. Still
+  correctly unprescribed.
+- **TAPER_PLAN.** No band, theme or note moved. The Base II note is two sentences, says the rep
+  count climbs instead of the speed, and today's edit is literally that sentence applied — so it
+  needed no touch. The Base I note is longer than two sentences; that phase ended 8 Nov and the
+  rule applies to a note I touch.
+- **The phase itself.** Base II · Threshold runs to 20 Dec. Both of its named targets are moving in
+  the right direction — the ski from 3×2:04 (24 Nov) to 4×2:02 (1 Dec), the threshold run holding
+  14.3kmh twice at three reps with the fourth asked Friday — so the next fortnight needs the same
+  sessions one rung higher, which is what it now has. Copenhagen is **115 days** out.
+- **`RACE`, `PREV_RACE`, `STATION_TARGETS`, `RACE_BUDGET`, `RACE_GAINS`** — no race added, no result
+  known, no target moved. Ski remains priority #1, running the weakest block at top 27.7%.
+- **`HEALTH_DATA`, `HYROX_DATA`, `CSV_DATA`, `TODAY`, `LAST_RUN`, `LAST_DATA`, `hrvBaseline`** —
+  machine-written, untouched, including the nutrition row in §5.
+- **Weeks 1–12 and every closed week.** Not rewritten, not shortened.
+
+### 7. Verification before pushing
+All four gates run against the edited tree, in order:
+
+1. **`python3 check_plan.py` → exit 0.** `plan lines OK (text ≤ 60, why ≤ 120, from 2026-11-09)`.
+   The new line measures 42 and its `why` 86.
+2. **`npm run build` → clean**, `✓ built in 908ms`, main bundle 373.37 kB / 97.24 kB gzipped.
+3. **Patch-anchor assertions (gotcha 14) → all 11 present**: TODAY, LAST_RUN, LAST_DATA,
+   hrvBaseline, daily, sleep, weight, nutrition, body, CSV_DATA, HYROX_DATA.
+4. **`update.patch()` round-trip against a COPY of the real `src/App.jsx`**, importing the module
+   body above `# ── Main ──` (`head -1099 update.py`), with a synthetic 2026-12-02 wellness dict,
+   a weight tuple and one CSV row:
+   - daily row patched as `    {date:"2026-12-02",hrv:61,rhr:41,...}` — **4-space indent preserved**
+   - sleep row patched as `    {date:"2026-12-02",deep:130,...}` — **4-space indent preserved**
+   - **181 daily and 180 sleep rows, 0 with a wrong indent** (gotcha 2's backstop verified across
+     the whole array, not just the new line)
+   - weight upserted as `["2026-12-02",74.8]` inside its own array span
+   - CSV row upserted
+   - `TODAY` advanced to 2026-12-03
+   - **`SCHEDULE`, `TAPER_PLAN` and `HYROX_DATA` byte-identical through the patch**, and the new
+     8 Dec line survives it verbatim
+
+Then `git add -A && git commit && git push`, with `git pull --rebase origin main` and 2s/4s/8s/16s
+backoff on rejection — the garmin-bot pushes every ten minutes.
+
+---
+
 ## 2026-12-01
 - adherence: **no ACTION REQUIRED and no WATCH — "Every prescribed session type has been trained at
   least once."** Window 10 Nov – 1 Dec: **ski 5 / 4, short by 1** (today is the fifth) · row 0
