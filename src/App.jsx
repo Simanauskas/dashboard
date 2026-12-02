@@ -891,6 +891,7 @@ function parseSheetBf(csvText) {
 }
 
 const CSV_DATA = `Activity Type,Date,Favorite,Title,Distance,Calories,Time,Avg HR,Max HR,Aerobic TE,Avg Bike Cadence,Max Bike Cadence,Avg Speed,Max Speed,Total Ascent,Total Descent,Avg Stride Length,Avg Vertical Ratio,Avg Vertical Oscillation,Avg Ground Contact Time,Avg GCT Balance,Avg GAP,Normalized Power® (NP®),Training Stress Score®,Avg Power,Max Power,Steps,Total Reps,Total Sets,Body Battery Drain,Decompression,Best Lap Time,Number of Laps,Avg Resp,Min Resp,Max Resp,Avg Stress,Max Stress,Moving Time,Elapsed Time,Min Elevation,Max Elevation
+"Tennis V2","2026-12-02 11:52:48","false","Tennis","0,71","626","01:08:41","123","169","2,7","27","--","96:20","--","110","strap","--","--","--","38,51","--","--","--","--","--","--","--","--","--","--","--","--","No","--","1","--","--","--","--","--","00:08:41","01:08:41","--","--"
 "Indoor Cardio","2026-12-01 21:04:32","false","SkiErg 4×1000m · 2:02/500m","4,00","230","00:21:23","125","167","2,5","--","--","5:20","--","68","strap","--","--","--","--","--","--","--","--","--","--","--","--","--","--","--","--","No","--","8","--","--","--","--","--","00:21:23","00:21:23","--","--"
 "Tennis V2","2026-12-01 10:16:32","false","Tennis","0,26","663","01:38:19","104","161","2,1","10","--","387:35","--","93","wrist","--","--","--","25,20","--","--","--","--","--","--","--","--","--","--","--","--","No","--","1","--","--","--","--","--","00:03:57","01:38:19","--","--"
 "Running","2026-11-29 18:08:00","false","Z2 60min","11,00","774","01:00:55","133","144","3,1","174","--","5:32","--","94","strap","80","55","--","103,96","7,4","7,9","268","--","--","--","--","--","--","--","--","--","No","--","1","--","--","--","--","--","01:00:55","01:00:55","--","--"
@@ -1317,11 +1318,11 @@ Cycling,2026-04-18 12:38:04,false,"VLN - 100km","36,61","1.339","03:41:36","104"
 
 const TODAY = "2026-12-02";
 // LAST_RUN: when update.py last attempted a sync (any outcome). LAST_DATA: when fresh Garmin data was last ingested. Both ISO UTC, written by update.py.
-const LAST_RUN  = "2026-12-02T10:07:00Z";
-const LAST_DATA = "2026-12-02T10:07:00Z";
+const LAST_RUN  = "2026-12-02T11:07:00Z";
+const LAST_DATA = "2026-12-02T11:07:00Z";
 
 // LAST_MFP: when mfp.py last fetched MyFitnessPal successfully ("" = never connected).
-const LAST_MFP  = "2026-12-02T10:07:00Z";
+const LAST_MFP  = "2026-12-02T11:07:00Z";
 
 // Column layout that update.py's fetch_activities() actually writes: 44 fields.
 // The header row embedded in CSV_DATA is the older 42-column Garmin export
