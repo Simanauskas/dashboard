@@ -892,10 +892,11 @@ function parseSheetBf(csvText) {
 }
 
 const CSV_DATA = `Activity Type,Date,Favorite,Title,Distance,Calories,Time,Avg HR,Max HR,Aerobic TE,Avg Bike Cadence,Max Bike Cadence,Avg Speed,Max Speed,Total Ascent,Total Descent,Avg Stride Length,Avg Vertical Ratio,Avg Vertical Oscillation,Avg Ground Contact Time,Avg GCT Balance,Avg GAP,Normalized Power® (NP®),Training Stress Score®,Avg Power,Max Power,Steps,Total Reps,Total Sets,Body Battery Drain,Decompression,Best Lap Time,Number of Laps,Avg Resp,Min Resp,Max Resp,Avg Stress,Max Stress,Moving Time,Elapsed Time,Min Elevation,Max Elevation
+"Strength Training","2026-12-02 17:46:53","false","Upper body — OHP 50 · Pull-ups · Bench press 80 · Barbell row 50 · Wall balls 6 · Crunch","0,00","387","01:04:33","96","168","1,8","--","--","--","--","33","strap","--","--","--","--","--","--","--","--","--","--","--","--","--","--","--","--","No","--","1","--","--","--","--","--","00:59:08","01:04:33","--","--"
 "Indoor Rowing","2026-12-02 17:34:41","false","Row 2602m 10:00 · 1:55/500m","2,60","151","00:10:10","150","163","2,4","--","--","3:54","--","48","strap","--","--","--","--","--","--","--","--","--","--","--","--","--","--","--","--","No","--","1","--","--","--","--","--","00:10:10","00:10:10","--","--"
-"Tennis V2","2026-12-02 11:52:48","false","Tennis","0,71","626","01:08:41","123","169","2,7","27","--","96:20","--","110","strap","--","--","--","38,51","--","--","--","--","--","--","--","--","--","--","--","--","No","--","1","--","--","--","--","--","00:08:41","01:08:41","--","--"
+"Tennis V2","2026-12-02 11:52:48","false","Sparring 🎾 Šarūnas 1:6 2:6","0,71","626","01:08:41","123","169","2,7","27","--","96:20","--","110","strap","--","--","--","38,51","--","--","--","--","--","--","--","--","--","--","--","--","No","--","1","--","--","--","--","--","00:08:41","01:08:41","--","--"
 "Indoor Cardio","2026-12-01 21:04:32","false","SkiErg 4×1000m · 2:02/500m","4,00","230","00:21:23","125","167","2,5","--","--","5:20","--","68","strap","--","--","--","--","--","--","--","--","--","--","--","--","--","--","--","--","No","--","8","--","--","--","--","--","00:21:23","00:21:23","--","--"
-"Tennis V2","2026-12-01 10:16:32","false","Tennis","0,26","663","01:38:19","104","161","2,1","10","--","387:35","--","93","wrist","--","--","--","25,20","--","--","--","--","--","--","--","--","--","--","--","--","No","--","1","--","--","--","--","--","00:03:57","01:38:19","--","--"
+"Tennis V2","2026-12-01 10:16:32","false","Training🎾","0,26","663","01:38:19","104","161","2,1","10","--","387:35","--","93","wrist","--","--","--","25,20","--","--","--","--","--","--","--","--","--","--","--","--","No","--","1","--","--","--","--","--","00:03:57","01:38:19","--","--"
 "Running","2026-11-29 18:08:00","false","Z2 60min","11,00","774","01:00:55","133","144","3,1","174","--","5:32","--","94","strap","80","55","--","103,96","7,4","7,9","268","--","--","--","--","--","--","--","--","--","No","--","1","--","--","--","--","--","01:00:55","01:00:55","--","--"
 "Tennis V2","2026-11-29 11:52:12","false","Mix doubles - sparring🎾Ina/Artūras","0,43","327","01:09:10","90","143","0,4","22","--","160:15","--","9","strap","--","--","--","27,72","--","--","--","--","--","--","--","--","--","--","--","--","No","--","1","--","--","--","--","--","00:06:27","01:09:10","--","--"
 "Strength Training","2026-11-28 16:30:33","false","Upper body — OHP 45 · Pull-ups · Bench press 80 · Barbell row 50 · Wall balls 6","0,00","337","01:04:18","87","165","1,8","--","--","--","--","30","strap","--","--","--","--","--","--","--","--","--","--","--","--","--","--","--","--","No","--","1","--","--","--","--","--","01:04:18","01:04:18","--","--"
@@ -1320,11 +1321,11 @@ Cycling,2026-04-18 12:38:04,false,"VLN - 100km","36,61","1.339","03:41:36","104"
 
 const TODAY = "2026-12-02";
 // LAST_RUN: when update.py last attempted a sync (any outcome). LAST_DATA: when fresh Garmin data was last ingested. Both ISO UTC, written by update.py.
-const LAST_RUN  = "2026-12-02T16:07:00Z";
-const LAST_DATA = "2026-12-02T16:07:00Z";
+const LAST_RUN  = "2026-12-02T17:07:00Z";
+const LAST_DATA = "2026-12-02T17:07:00Z";
 
 // LAST_MFP: when mfp.py last fetched MyFitnessPal successfully ("" = never connected).
-const LAST_MFP  = "2026-12-02T16:10:00Z";
+const LAST_MFP  = "2026-12-02T17:07:00Z";
 
 // Column layout that update.py's fetch_activities() actually writes: 44 fields.
 // The header row embedded in CSV_DATA is the older 42-column Garmin export
