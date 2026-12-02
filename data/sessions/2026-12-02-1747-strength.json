@@ -1,0 +1,81 @@
+{
+  "v": 1,
+  "id": "2026-12-02-1747-strength",
+  "kind": "strength",
+  "activity": "Strength",
+  "start": "2026-12-02T17:47:18+02:00",
+  "end": "2026-12-02T17:58:05+02:00",
+  "feel": null,
+  "rpe": null,
+  "notes": "",
+  "title": "",
+  "template": "Upper body",
+  "exercises": [
+    {
+      "name": "Barbell overhead press",
+      "cat": "SHOULDER_PRESS",
+      "gname": "OVERHEAD_BARBELL_PRESS",
+      "unit": "reps",
+      "sets": [
+        {
+          "kg": 50,
+          "n": 6
+        },
+        {
+          "kg": 50,
+          "n": 6
+        },
+        {
+          "kg": 50,
+          "n": 5
+        },
+        {
+          "kg": 40,
+          "n": 7
+        },
+        {
+          "kg": null,
+          "n": null
+        }
+      ]
+    },
+    {
+      "name": "Pull-ups",
+      "cat": "PULL_UP",
+      "gname": "PULL_UP",
+      "unit": "reps",
+      "sets": [
+        {
+          "kg": null,
+          "n": null
+        },
+        {
+          "kg": null,
+          "n": null
+        },
+        {
+          "kg": null,
+          "n": null
+        }
+      ]
+    },
+    {
+      "name": "Wall balls",
+      "cat": "SQUAT",
+      "gname": "WALL_BALL",
+      "unit": "reps",
+      "sets": [
+        {
+          "kg": null,
+          "n": null
+        }
+      ]
+    }
+  ],
+  "status": {
+    "state": "pending",
+    "errors": 0,
+    "message": "waiting for the Garmin activity"
+  },
+  "received": "2026-12-02T15:58:18+00:00"
+}
