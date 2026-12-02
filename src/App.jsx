@@ -892,6 +892,7 @@ function parseSheetBf(csvText) {
 }
 
 const CSV_DATA = `Activity Type,Date,Favorite,Title,Distance,Calories,Time,Avg HR,Max HR,Aerobic TE,Avg Bike Cadence,Max Bike Cadence,Avg Speed,Max Speed,Total Ascent,Total Descent,Avg Stride Length,Avg Vertical Ratio,Avg Vertical Oscillation,Avg Ground Contact Time,Avg GCT Balance,Avg GAP,Normalized Power® (NP®),Training Stress Score®,Avg Power,Max Power,Steps,Total Reps,Total Sets,Body Battery Drain,Decompression,Best Lap Time,Number of Laps,Avg Resp,Min Resp,Max Resp,Avg Stress,Max Stress,Moving Time,Elapsed Time,Min Elevation,Max Elevation
+"Indoor Rowing","2026-12-02 17:34:41","false","Row 2602m 10:00 · 1:55/500m","2,60","151","00:10:10","150","163","2,4","--","--","3:54","--","48","strap","--","--","--","--","--","--","--","--","--","--","--","--","--","--","--","--","No","--","1","--","--","--","--","--","00:10:10","00:10:10","--","--"
 "Tennis V2","2026-12-02 11:52:48","false","Tennis","0,71","626","01:08:41","123","169","2,7","27","--","96:20","--","110","strap","--","--","--","38,51","--","--","--","--","--","--","--","--","--","--","--","--","No","--","1","--","--","--","--","--","00:08:41","01:08:41","--","--"
 "Indoor Cardio","2026-12-01 21:04:32","false","SkiErg 4×1000m · 2:02/500m","4,00","230","00:21:23","125","167","2,5","--","--","5:20","--","68","strap","--","--","--","--","--","--","--","--","--","--","--","--","--","--","--","--","No","--","8","--","--","--","--","--","00:21:23","00:21:23","--","--"
 "Tennis V2","2026-12-01 10:16:32","false","Tennis","0,26","663","01:38:19","104","161","2,1","10","--","387:35","--","93","wrist","--","--","--","25,20","--","--","--","--","--","--","--","--","--","--","--","--","No","--","1","--","--","--","--","--","00:03:57","01:38:19","--","--"
@@ -1319,8 +1320,8 @@ Cycling,2026-04-18 12:38:04,false,"VLN - 100km","36,61","1.339","03:41:36","104"
 
 const TODAY = "2026-12-02";
 // LAST_RUN: when update.py last attempted a sync (any outcome). LAST_DATA: when fresh Garmin data was last ingested. Both ISO UTC, written by update.py.
-const LAST_RUN  = "2026-12-02T15:07:00Z";
-const LAST_DATA = "2026-12-02T15:07:00Z";
+const LAST_RUN  = "2026-12-02T15:50:00Z";
+const LAST_DATA = "2026-12-02T15:50:00Z";
 
 // LAST_MFP: when mfp.py last fetched MyFitnessPal successfully ("" = never connected).
 const LAST_MFP  = "2026-12-02T15:07:00Z";
