@@ -425,7 +425,7 @@ const HEALTH_DATA = {
     {date:"2026-11-29",kcal:2673,protein:200,carbs:340,fat:54,fiber:40,goal:3048},
     {date:"2026-11-30",kcal:2676,protein:218,carbs:137,fat:63,fiber:14,goal:2148},
     {date:"2026-12-01",kcal:2117,protein:169,carbs:231,fat:52,fiber:16,goal:3148},
-    {date:"2026-12-02",kcal:1261,protein:44,carbs:186,fat:36,fiber:7,goal:3252},
+    {date:"2026-12-02",kcal:1261,protein:44,carbs:186,fat:36,fiber:7,goal:3312},
   ],
   // Body composition from Garmin, written by body.py: the last reading of each
   // day that carries body fat. kg, fat %, BMI, water %, muscle and bone in kg;
@@ -1323,7 +1323,7 @@ const LAST_RUN  = "2026-12-02T12:07:00Z";
 const LAST_DATA = "2026-12-02T12:07:00Z";
 
 // LAST_MFP: when mfp.py last fetched MyFitnessPal successfully ("" = never connected).
-const LAST_MFP  = "2026-12-02T12:07:00Z";
+const LAST_MFP  = "2026-12-02T12:10:00Z";
 
 // Column layout that update.py's fetch_activities() actually writes: 44 fields.
 // The header row embedded in CSV_DATA is the older 42-column Garmin export
