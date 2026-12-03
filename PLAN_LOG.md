@@ -72,6 +72,451 @@ and never once done.
 
 ---
 
+## 2026-12-03
+- adherence: **no ACTION REQUIRED and no WATCH — "Every prescribed session type has been trained at
+  least once."** Window 12 Nov – 3 Dec: **ski 5 / 5 on track** · row 0 prescribed / **3 done
+  (unprescribed — but one of the three is a false positive, §5)** · **hyrox 1 / 1 on track** ·
+  **strength 3 / 6 on track** · **cycle 1 / 4 on track** · tennis 0 prescribed / **8 done
+  (unprescribed)** · **run 7 / 5, short by 2**. `check_plan.py` exited **0** both before and after
+  today's edit. The run shortfall is two already-adjudicated misses, not new information: **12 Nov**
+  (the week-10 KEY RUN that logged nothing and landed 21 Nov instead, nine days late — week long
+  closed, and it leaves the window tomorrow) and **22 Nov** (the 1h15 long run, 0-for-4, stepped
+  back to 1h10 by the 30 Nov decision). Benchmarks already due: 12 Nov NOTHING LOGGED (as above) ·
+  21 Nov type match, resolved · 27 Nov type match, resolved by the 28 Nov decision. Next 14d:
+  **Fri 4 Dec** — tomorrow — and **Fri 11 Dec**, both Fridays, and 27 Nov's threshold run was a
+  Friday, so neither is at risk of deferral.
+- readiness: **HRV 70 against a baseline of 59 — 11ms OVER**, the largest positive delta since
+  8 Oct. **`hrvBaseline` ROSE 55 → 59, +4 in a day**, so the three-consecutive-falls limb **resets
+  to zero of three** (it stood at one of three yesterday). Sleep **401min** (21-day mean 456, range
+  331–529): deep **83** against a mean of 145, **REM exactly 0** against a mean of 69, light **318**
+  — **79.3%, the single highest light fraction in the 21-day window**, mean 53.2 — awake 21.
+  **RHR 48 — outside the 38–46 range and the highest reading in 21 days** (range 36–48, mean 40.8).
+  SpO2 97, resp 13.0. 182 daily / 181 sleep rows, contiguous. LAST_RUN and LAST_DATA both
+  **2026-12-03T07:07:00Z** against TODAY 2026-12-03 — **sync healthy, 0h old**. Engine, read live
+  off the committed file through an esbuild bundle of `src/App.jsx` with React stubbed: readiness
+  **7/10** (up from 6/10 on each of the last two mornings), TSB **−19.46** (from −14.81), ATL
+  **59.48** (from 53.69), CTL **40.02**, `consecutiveHard` **2**, `daysSinceRest` **2**,
+  **`forceRest` FALSE**, **`easeHard` FALSE** (`easeWhy` null), `scale` **1.0**, `unplanned7`
+  **246** (from 153). Week 13, day four: `doneTrimp` **208**, `remainingPlanned` **244**,
+  `projected` **452**, band 440–580, mid 510, `over` false, `under` false, `trimmedBy` **0**,
+  **`adjustments` EMPTY**. Today is a written rest day and it is standing.
+- decision: **CHANGED — one line, in a week he has not started. Wed 9 Dec's brick goes from
+  `Compromised brick 50min · 4× (1km 4:45 → 500m ski 2:02)` to `Compromised brick 50min · 3× (1km
+  4:45 → 500m ski 2:02)`**, duration held at 50min, `why` rewritten to the arithmetic that drove it.
+  Text **55** characters, `why` **111**. `git diff --numstat` reads **1 insertion, 1 deletion** in
+  `src/App.jsx` and nothing else; week 13 is byte-identical (zero lines dated 1–6 Dec appear in the
+  diff), no band or note moved, and `RACE`, `PREV_RACE`, `STATION_TARGETS`, `RACE_BUDGET` and
+  `RACE_GAINS` are untouched.
+- why: **the line as written is arithmetically impossible against his own recording.** The one time
+  this session landed — 25 Nov — three completed rounds took **47:40** (Garmin
+  `status.before.duration` 2860.284s, which sums exactly to its own set list), including the
+  **9:54 warm-up** block and the 16:28 of logged rest that his note "Warmp up 10 cool down 5"
+  describes. A fourth round costs **414s of work plus a ~165s gap ≈ 9:39**. So four rounds is a
+  **57-minute session written as 50**, and the written line allows **2:20** for a round that costs
+  **9:39** (§1). Secondary: **the promotion branch pre-registered for this line did not fire** — it
+  required "2 Dec's brick logs four rounds with the ski at 2:02–2:04", and the 2 Dec brick did not
+  happen at all (§1).
+- watching: **the RHR excursion, which fires a bare >46 test for the second time in three days and
+  which the repaired limb correctly declines for the eleventh consecutive time** — RHR 48 on a
+  **79.3%-light, REM-0** night with HRV 11ms OVER a baseline that just rose 4 points (§2), with the
+  two-consecutive-mornings clause now one morning from firing and **tomorrow's benchmark the session
+  it would act on**; **the three-falls baseline limb, reset to zero of three** by that +4 rise (§3);
+  **the unprompted erg, which is always the row** — ski 5-for-5 when written and 0-for-2 when not,
+  row 2-for-2 unprompted, with a dated condition (§4); **sled pull, 2 of 4 prescribed weeks and
+  invisible to `adherence.py`**, condition dated 9 Dec (§5); **`adherence.py`'s row pattern, which
+  counts "Barbell row" in a strength title as an erg row** (§5); **the band ceiling**, unchanged,
+  trigger still dated **14 Dec**, and on today's numbers its second clause looks likely to fail
+  (§6); **the ski 1000m benchmark, still four months stale**, pre-registered for week 15 and to be
+  written on 8 Dec (§7); **lower-body strength, now 14 days unprescribed**, condition still dated
+  13 Dec (§7); **1 Dec's nutrition row, still 536g of protein**, still only fixable by him in
+  MyFitnessPal (§7).
+
+### 1. The brick asks four rounds in less time than three took him
+This is the whole case for today's edit, and it is arithmetic rather than judgement, so it is worth
+laying out the numbers.
+
+**What the branch said.** The 1 Dec entry pre-registered: *"If 2 Dec's brick logs four rounds with
+the ski at 2:02–2:04 → Wed 9 Dec tightens the ski to `500m ski 2:00`, rounds unchanged. Rounds do
+not go to five this block."* The 2 Dec entry carried it forward verbatim because the brick was that
+day's session and unlogged at firing time.
+
+It is logged now, and **the brick did not happen.** 2 Dec logged tennis 1:08:41 at 11:52, then a
+gym trip at 17:34: a **10-minute row, 2602m at 1:55/500m**, and **upper-body strength 1:04:33** (OHP
+50×6/6/5 + 40×7, pull-ups 10/8/8/9, bench 80×4×3, barbell row 50×13/13/14, 100 wall balls, 100
+crunches), RPE 7 and 6. That is 2h23 of training on the day — he was not avoiding work. What
+happened is that **Tuesday's gym line landed on Wednesday** (1 Dec took the ski and the tennis and
+no lift), and the brick was what the day did not have room for. Under the checklist model that is
+the lift being ticked on a different day, which is fine and not something to rewrite. The brick is
+simply the session that did not get done.
+
+So the branch's condition is false and, read literally, week 14 stands. **I am changing the line
+anyway, for a reason the branch did not contemplate: the line cannot be executed as written.**
+
+**The measurement.** `data/sessions/2026-11-25-2048-circuit.json` is the only time this session has
+landed. `status.before` — what Garmin itself held before the logger wrote anything — records
+`duration` **2860.284s = 47:40**, and its set list sums to exactly that:
+
+| block | kind | seconds |
+|---|---|---|
+| 1 | ACTIVE | **594.27** (9:54) |
+| 2 | REST | 242.50 |
+| 3 | ACTIVE | 133.57 |
+| 4 | REST | 84.71 |
+| 5 | ACTIVE | 290.73 |
+| 6 | REST | 132.63 |
+| 7 | ACTIVE | 74.42 |
+| 8 | REST | 293.10 |
+| 9 | ACTIVE | 136.20 |
+| 10 | REST | 99.11 |
+| 11 | ACTIVE | 307.51 |
+| 12 | REST | 135.46 |
+| 13 | ACTIVE | 336.07 |
+| | **total** | **2860.28 = 47:40** ✓ |
+
+Actives **1872.8s (31:13)**, rests **987.5s (16:28)**. The first active block is **9:54**, which is
+the ten-minute warm-up his own note records ("Warmp up 10 cool down 5"). The individual presses are
+ragged — 74s and 134s blocks match nothing in the logged rounds — so I am not fitting rounds to
+them; what the file establishes beyond argument is the **total, the warm-up, and the rest burden**.
+
+The rounds he actually logged, from the same file: `[260,122]`, `[290,124]`, `[290,124]`,
+`[null,null]` — **three completed rounds and an empty fourth, at RPE 9**, ski 2:02 / 2:04 / 2:04.
+Work across the three is 1210s (20:10).
+
+**Pricing the fourth round.** His slowest completed round is 414s of work (290 run + 124 ski). The
+six inter-block rests average **164.6s**. So round four ≈ 414 + 165 = **579s ≈ 9:39**, and four
+rounds ≈ 47:40 + 9:39 = **57:19**.
+
+| | written | measured |
+|---|---|---|
+| 3 rounds | — | **47:40** |
+| 4 rounds | **50min** | **≈57:19** |
+
+**50 minutes is 2:20 more than three rounds took him.** The line asks him to add a 9:39 round in
+2:20. Written as 40min on 25 Nov it was already 8 minutes short of what three rounds cost; the 1 Dec
+revision to 50min narrowed the error without fixing it, because nobody had priced the warm-up and
+the 16:28 of rest.
+
+**Why three rounds rather than re-pricing to 57min.** Four defensible reasons and one that settles
+it:
+
+- **The block's own rule.** The rung climbs only after a rung lands. Four rounds has never landed —
+  the fourth was logged empty at RPE 9 — and this block has applied that rule to everything else:
+  the ski went 3→4 reps only after 3 held at 2:04, the key run came back from 14.5 to 14.3 after
+  14.5 twice delivered 14.3, and the long run was stepped **back** from 1h15 to 1h10 on 30 Nov after
+  0-for-4. Writing an unlanded rung a third time is the thing the 30 Nov decision reversed.
+- **The 1 Dec entry already said it, one rung too high.** It wrote "Five rounds would be a line he
+  cannot finish" and held four. The evidence since is that **four** is the line he cannot finish.
+- **A 57-minute Wednesday sits behind a loaded Tuesday.** Tue 8 Dec carries the Edvinas fixture at
+  10:00, a 26-minute five-rep ski and a 40-minute lift. That is the exact structure of week 13's
+  Tuesday, which is the week the brick was lost.
+- **The defect is not volume.** The ski slid **2:02 → 2:04 → 2:04** across the three rounds that
+  happened. That is the Athens failure mode precisely — 3:54 fresh on 28 Jul against 4:18 raced —
+  and it is priority #1 against the field at **top 29.8%**. Three rounds with all three held at
+  2:02 trains fatigue resistance in the split; a fourth round at 2:06 trains the opposite lesson.
+- **It costs the week nothing, and makes the price honest.** The engine costs a session from the
+  duration in its `text`, which is unchanged at 50min — so this is a change to what the session
+  asks, not to the week's volume. Simulated with `TODAY` forced to 2026-12-07, week 14's
+  `remainingPlanned` and `projected` are **495** both before and after the edit, against a 440–580
+  band, mid 510: `over` false, `under` false, `trimmedBy` 0, `adjustments` empty. **The edit costs
+  0 TRIMP**, and 50min stops being a coincidence and becomes the number three rounds measured.
+
+The new `why` carries the arithmetic rather than the conclusion, because the number is the argument:
+*"Three rounds took 47:40 including your 10-min warm-up, so hold 2:02 to the last one instead of
+adding a fourth."* 111 characters, one sentence, no narration of what he did instead.
+
+**The other two branches stay open, untouched.** Fri 4 Dec and Sun 6 Dec have not happened, so
+Fri 11 Dec and Sun 13 Dec stand exactly as the 1 Dec entry wrote them. Tue 8 Dec's five-rep ski
+stands: it was earned on 1 Dec's four reps at 2:01–2:03 and nothing since touches it.
+
+### 2. RHR 48: the eleventh confirmation of the repaired limb, and a new marker
+The 1 Dec entry retired a bare "any RHR above 46" test and replaced it with two clauses: act if
+**RHR exceeds 46 on a night whose light fraction is under 68%**, or if **RHR exceeds 46 on two
+consecutive mornings**. Today's RHR is **48** — the highest in 21 days, two outside his 38–46 range,
+and higher than the 47 that fired the original test.
+
+**Neither clause fires, and the first one is now eleven for eleven.** Every RHR reading above 46 in
+the record since 1 Oct, recomputed this morning from the committed file:
+
+| date | RHR | light % | deep | REM | HRV |
+|---|---|---|---|---|---|
+| 2 Oct | 54 | 75.3% | 71 | **0** | 71 |
+| 3 Oct | 62 | 79.0% | 43 | **0** | 43 |
+| 10 Oct | 47 | 78.8% | 83 | 35 | 83 |
+| 14 Oct | 47 | 72.7% | 84 | 36 | 84 |
+| 15 Oct | 68 | 91.0% | 31 | **0** | 31 |
+| 16 Oct | 51 | 89.9% | 88 | **0** | 88 |
+| 17 Oct | 50 | 68.0% | 78 | 79 | 78 |
+| 24 Oct | 53 | 74.8% | 80 | 57 | 80 |
+| 31 Oct | 54 | 70.7% | 72 | 54 | 72 |
+| 1 Dec | 47 | 71.6% | 96 | 39 | 64 |
+| **3 Dec** | **48** | **79.3%** | **83** | **0** | **70** |
+
+**Eleven for eleven at or above 68% light sleep. The complementary cell is still empty, now across
+64 nights since 1 Oct.** `corr(light %, RHR)` over those 64 nights is **+0.631** (it was +0.629 at
+62 nights — the new point did not move it, which is what a confirming point looks like).
+
+Today adds an **independent second marker, and it is the strongest version of it yet: REM is
+exactly 0.** That has happened on **10 nights in the entire record** (12 Jul, 8–9 Aug, 22 Aug,
+3 Sep, 2–3 Oct, 15–16 Oct, 3 Dec), and **five of those ten produced an RHR above 46** — including
+the four most extreme readings he has: 54, 62, 68, 51. A night with no REM at all, against a 21-day
+mean of 69 minutes, is not a physiological state; it is a watch that lost the signal. Deep 83
+against a mean of 145 and light 79.3% against a mean of 53.2 say the same thing about the same
+recording.
+
+And everything measured independently of that recording points the other way:
+
+| | 29 Nov | 30 Nov | 1 Dec | 2 Dec | **3 Dec** |
+|---|---|---|---|---|---|
+| RHR | 42 | 42 | 47 | 43 | **48** |
+| light % | 59.1% | 62.0% | 71.6% | 47.4% | **79.3%** |
+| HRV | 52 | 78 | 64 | 57 | **70** |
+| `hrvBaseline` | 53 | 53 | 56 | 55 | **59** |
+| readiness | — | — | 6/10 | 6/10 | **7/10** |
+
+HRV **+11 over baseline**, the largest positive delta since 8 Oct. Baseline up **4 points in a day**.
+Readiness at **7/10**, its highest of the week. An elevated resting rate arriving *with* elevated
+HRV and a rising baseline is the signature of a bad recording; accumulating strain drives those
+apart, not together. `easeHard` is false, `forceRest` is false, `scale` is 1.0 and `adjustments` is
+empty, so the engine agrees there is nothing to cap.
+
+**The clause that matters now is the second one.** 1 Dec read 47 and 3 Dec reads 48, two readings
+above 46 in three days, with a 43 between them — so "two consecutive mornings" has **not** fired,
+narrowly. It is one morning from firing, and the session it would act on is **tomorrow's 4×2km
+benchmark**, the key session of the block. So, stated flatly so tomorrow's run does not have to
+re-derive it: **if 4 Dec comes in above 46, the second clause fires and the prescribed action is
+taken without further deliberation — drop Friday's fourth rep back to 3×2km at 14.3 and let the
+brick stand as the week's only hard session.** If 4 Dec comes back inside 38–46, this was the second
+single-point excursion in three days on the two worst-recorded nights of the fortnight, and both
+clauses carry forward unchanged.
+
+SpO2 97 is normal. Resp **13.0** is the highest in 21 days (mean ~11.2) and is the one figure that
+does not fit the artifact reading cleanly — it is drawn from the same overnight recording, but it is
+worth a second look tomorrow. Sleep duration 401min is above the engine's 360min floor, so it caps
+nothing on its own.
+
+### 3. The baseline rose four points, so the three-falls limb resets
+`hrvBaseline` is machine-written weekly by `update.py` and read, never quoted from memory. The
+series: 62 → 56 → 54 → 51 → 53 → 53 → **56** (1 Dec) → **55** (2 Dec) → **59** (3 Dec).
+
+Yesterday's entry recorded the 56 → 55 step as **one of three** consecutive falls. The +4 rise to 59
+**resets that limb to zero of three**, and it is the largest single-day rise in the series. It needs
+three more mornings of falls to become actionable, so it cannot fire before 6 Dec. The limb carries
+forward unchanged.
+
+This is the second morning running on which a limb this log pre-registered has resolved in favour of
+holding. That is worth noting without over-reading it: two resolutions are not a validated model,
+but they are two occasions on which firing a bare threshold would have cut a key session of the
+block, and the limb that declined was right within 24 hours each time.
+
+### 4. The unprompted erg is always the row
+A finding that is two months old, has never been acted on at the right altitude, and is not yet at a
+threshold I am willing to act on today — so it is recorded with a date on it rather than carried as
+an impression.
+
+Every erg logged since Base II opened on 9 Nov:
+
+| date | machine | piece | written that day? |
+|---|---|---|---|
+| 13 Nov | **Ski** | 4×560m at 2:14/500m | yes |
+| 17 Nov | **Ski** | 2304m in 10:00, 2:10/500m | yes — *"beat 2380m"*, **missed by 76m** |
+| 24 Nov | **Ski** | 3×1000m at 2:04/500m | yes |
+| 25 Nov | **Ski** | 3× 500m in the brick, 2:02 / 2:04 / 2:04 | yes |
+| 28 Nov | **Row** | 2500m in 10:00, 2:00/500m | **no — nothing written that day** |
+| 1 Dec | **Ski** | 4×1000m at 2:02/500m | yes |
+| 2 Dec | **Row** | 2602m in 10:00, **1:55/500m** | **no — the brick was written that day** |
+
+**The ski is 5 for 5 when it is written and 0 for 2 when it is not. The row is 2 for 2 unprompted.**
+Both unprompted rows are the same shape — a flat ten-minute piece on the front of an upper-body
+lift — and the second was 102m further than the first at 5s per 500m quicker, four days apart. That
+is a real improvement and he is clearly enjoying it.
+
+It is also ten minutes of erg time spent on **top 11.4%** (row, a strength to defend for free)
+instead of **top 29.8%** (ski, priority #1). The 30 Oct schedule note said exactly this — *"Both
+ergs you did unprompted this month were rowing, so from here on when you are on a machine anyway
+make it the ski"* — and that instruction has now gone **0 for 2** since. It was long-form prose from
+the pre-11-Nov era and no longer exists on the dashboard in any form, so he has not been told this
+in five weeks.
+
+**I am not acting on it today, and here is exactly what would make me.** The ski is 5-for-5 when
+written, which means the prescribed stimulus is landing and the row is additive, not substitutive —
+it is not displacing anything. The honest reading is that this costs him ten minutes a week of
+optimal allocation, which does not justify a line. **Condition: if `adherence.py` ever reports ski
+below prescribed in the same window as row above zero done — i.e. the row starts arriving on days
+the written ski does not — then the next week authored writes the gym-trip erg explicitly as
+`Ski 10min` with the row named out of it.** Checked every morning from the adherence output; today
+it reads ski 5 / 5 and the condition is not met.
+
+One thing worth carrying for the week-15 ski TT: his 10-minute **ski** best is **2380m** (8 Oct) and
+17 Nov's attempt at it returned 2304m, while his 10-minute **row** has moved twice in a fortnight.
+The ten-minute piece is a shape he reliably executes; he just executes it on the rower. That does
+not change the pre-registered 1000m TT (§7) — that number prices the ladder and has to be
+comparable to 28 Jul's 3:54 — but it is the reason a 10-min ski has a live comparison if a second
+benchmark is ever wanted.
+
+### 5. Sled pull is 2 of 4, and `adherence.py` cannot see it
+This is the shape of finding the September failure belonged to: a specific thing prescribed every
+week, done inconsistently, and **completely invisible at the session-type granularity
+`adherence.py` works at** — which reads `strength 3 / 6 on track`.
+
+Sled pull is written as a clause on the Tuesday gym line, `Gym 40min · upper lift + sled pull
+8×25m`, in weeks 10–14: **11 Nov, 17 Nov, 24 Nov, 1 Dec, 8 Dec**. Four of those are already due.
+Every activity title mentioning a sled since 1 Oct:
+
+| date | title | week |
+|---|---|---|
+| 29 Oct | Circle: {1km run, **40m sled pull**, 10BBJ, 500m row, 50 FC}×2 + 1km run | pre-block |
+| 6 Nov | Lower body — Squat 80 · RDL 80 · Lunges 35 · **Sled push** · Calf 30 · Crunch | pre-block (push, not pull) |
+| **13 Nov** | Upper body — Pull-ups · OHP 60 · **Sled pull 60** | week 10 ✓ |
+| **24 Nov** | Upper body — OHP 55 · **Sled pull 120** · Wall balls 6 | week 12 ✓ |
+
+**Weeks 11 and 13 produced no sled at all.** Week 11's gym trip happened on its written day (17 Nov)
+and logged OHP, pull-ups, bench, barbell row and crunches — no sled. Week 13's trip happened on
+2 Dec and logged the same list plus wall balls — no sled. So the sled rides along with the lift
+about half the time, and the two misses are the two most recent odd-numbered weeks.
+
+Sled pull was **top 18.6%** at Athens — his fourth-weakest element, mid-field, a priority but not
+the priority. Two of four is not the ski's zero of five, so this is a watch and not an action.
+**Condition, dated: if 8 Dec's gym trip logs no sled pull, that is three misses in five weeks, and
+the sled stops being a sub-clause on the lift line and becomes its own session line in week 15 —
+decided on 9 Dec, when the 8 Dec trip is in the data.** A clause that is read half the time is a
+clause, not a session.
+
+**Separately, a data-quality note that is not mine to fix.** `adherence.py`'s row pattern is
+`\brow(ing)?\b` against both the activity type and the title, so it matches **"Barbell row"** in a
+strength session. The three row dates it reports for this window are **17 Nov** (barbell row inside
+an upper-body lift — a false positive), 28 Nov and 2 Dec. The real erg-row count is **two**. It
+changes nothing today, because row is unprescribed either way — but if row were ever written as a
+session, it would be ticked by a set of barbell rows, which is precisely the silent-pass failure
+this log exists to catch. Recorded for whoever next has cause to touch that script; I have not
+edited it, as it is outside what this Routine may change.
+
+### 6. The band question: unchanged, and the 14 Dec trigger looks likely to fail its second clause
+Measured, not recalled, and taken from `ana.weeklyTrimp` as the 2 Dec entry instructed — the one
+consistently-derived series, and the one the LOAD tab draws:
+
+| week | delivered TRIMP | band | position |
+|---|---|---|---|
+| Nov 9–15 | 463 | 440–580 | 23 over the floor |
+| Nov 16–22 | 469 | 440–580 | 29 over the floor |
+| Nov 23–29 | 449 | 440–580 | 9 over the floor |
+| Nov 30–Dec 6 | in progress: **208** banked, **452** projected | 440–580 | — |
+
+Mean of the three closed weeks **460.3**, every one in the bottom quarter of its own band, ceiling
+never approached in twelve weeks. **Trigger carried forward verbatim: if weeks 13 and 14 both close
+below 480 while their written plans price above 510, that is five consecutive weeks of the same
+finding and the band comes to 440–540. That needs 14 Dec's data.**
+
+On today's numbers the first clause looks likely — week 13 projects 452 — and **the second looks
+likely to fail**, because week 14 prices at **495**, not above 510. That is the honest reading and
+it is the reason the trigger was written with both clauses: a band whose floor is never threatened
+is a different problem from a band whose plans overshoot it. If 14 Dec arrives with week 13 closed
+near 452 and week 14 priced at 495, the trigger does not fire and the band stays — and the finding
+to record then is that **the written plan and the delivered load have converged**, which is the
+band working rather than failing.
+
+Note the figures above differ by 1–4 TRIMP from the same closed weeks as recorded on 1 Dec
+(465/474/454) and match the 2 Dec entry's re-derivation (464/470/450) to within 1. The 2 Dec entry
+diagnosed this as derivation drift rather than changed data and instructed that the 14 Dec decision
+be taken from `ana.weeklyTrimp`; that is where these came from, and the residual 1-point gaps are
+the trailing 90-day Exercise-Load fit (`LOAD_FIT_DAYS`) moving its window by a day. **The 480
+threshold should be judged against a series derived on the day, not copied forward between
+entries.**
+
+### 7. What I deliberately left alone
+- **All of week 13, byte-identical.** He is four days in, the engine is asking for nothing —
+  `adjustments` empty, `over` and `under` both false, `trimmedBy` 0, `scale` 1.0 — and §2 is the
+  argument that this morning's RHR does not supply a physiological reason. Tomorrow's benchmark is
+  the week's priority and nothing should complicate it.
+- **The 2 Dec brick line, left in place at 4 rounds.** The week is a checklist, so that line can
+  still be ticked by a brick on Fri, Sat or Sun. Correcting its arithmetic mid-week would be
+  tidying, and it would put a 57-minute session in front of Sunday's long run two days after it was
+  not done. The arithmetic correction belongs in the week he has not started, which is where it
+  went.
+- **Today's rest line.** `consecutiveHard` 2, `daysSinceRest` 2, readiness 7/10, benchmark
+  tomorrow. The line is right and the engine is not arguing with it.
+- **Tue 8 Dec's five-rep ski.** Earned on 1 Dec — four reps at 244/245/242/246s, i.e. 2:02/2:02/
+  2:01/2:03 against a 2:05 ask, 23s of total margin, RPE 8 — and nothing since touches it. The
+  26min in the line prices 5×244s + 4×90s = 1580s, which is what it costs.
+- **Fri 11 Dec and Sun 13 Dec.** Their promotion branches depend on 4 Dec and 6 Dec, which have not
+  happened. One rung per morning, on evidence that exists.
+- **The weekday of every session.** The week is a checklist since 11 Nov, `adherence.py` shows no
+  session type missing, and both upcoming benchmarks land on Fridays he demonstrably trains. I
+  considered moving the 8 Dec gym line off a Tuesday that already carries tennis and a 26-minute
+  ski, on the grounds that week 13's identical Tuesday is what cost the brick — and did not, because
+  the rule is explicit that sessions are not moved to chase where he trained unless the session is
+  not happening at all, and strength is 3-for-6. The weekday is a suggestion; the ask is the thing
+  worth getting right, and §1 is that.
+- **Sat 12 Dec left empty**, matching Sat 5 Dec and Sat 28 Nov. Week 14 prices 495 inside 440–580
+  and `unplanned7` is **246**, up from 153 — his own training is filling more than the plan asks.
+- **The Edvinas tennis line on Tue 8 Dec** — `cal:true`, written by `calendar_sync.py`.
+- **TAPER_PLAN.** No band, theme or note moved. The Base II note is two sentences and says "a ski
+  held to its split off running legs", which is precisely what a 3-round brick with all three held
+  at 2:02 is — today's edit is that sentence applied, so the note needed no touch. The Base I note
+  is longer than two sentences; that phase ended 8 Nov and the rule applies to a note I touch.
+- **The phase itself.** Base II · Threshold to 20 Dec, and still right. Both named targets are
+  moving: the ski from 3×2:04 (24 Nov) to 4×2:02 (1 Dec), the threshold run holding 14.3kmh twice at
+  three reps with the fourth asked tomorrow. The next fortnight needs the same sessions, correctly
+  priced, not different ones. Copenhagen is **114 days** out, target 1:05:00.
+- **The ski 1000m benchmark, 3:54 from 28 Jul, four months stale.** It prices every ski rung in this
+  block. Pre-registration carried forward unchanged: **week 15 (14–20 Dec) carries a fresh 1000m
+  ski TT in place of that week's interval set, written on 8 Dec when week 15 is authored** — the
+  last week before the 21 Dec Holiday Deload, and the number the Specificity Build rungs from 4 Jan
+  will be priced against.
+- **Lower-body strength, unprescribed, last logged 19 Nov** (Squat 80 · RDL 90 · Lunges 40) — **14
+  days**. He runs it on roughly a fortnightly cycle and `adherence.py` cannot split upper from
+  lower. It supports sandbag lunge (top 15.2%) and sled push (top 15.1%), both mid-field.
+  **Condition unchanged: if no lower-body session appears by 13 Dec — 24 days — week 15 carries one,
+  on the Tuesday gym trip, replacing that week's upper lift.**
+- **Row at 0 prescribed / 2 genuinely done.** Top 11.4% at Athens, a strength being defended for
+  free. Still correctly unprescribed; §4 is the allocation question and it has a condition, not a
+  line.
+- **`RACE`, `PREV_RACE`, `STATION_TARGETS`, `RACE_BUDGET`, `RACE_GAINS`** — no race added, no result
+  known, no target moved. Ski remains priority #1 at top 29.8%, running the weakest block at top
+  27.7%.
+- **`HEALTH_DATA`, `HYROX_DATA`, `CSV_DATA`, `TODAY`, `LAST_RUN`, `LAST_DATA`, `hrvBaseline`** —
+  machine-written, untouched. That includes **1 Dec's nutrition row**, still reading 536g of protein
+  and 4434 kcal against a 29-day mean of 172g; the fix is thirty seconds in MyFitnessPal and the
+  next `mfp.py` run carries it through.
+- **`adherence.py`** and every other script. Outside what this Routine may edit; §5's row-pattern
+  finding is recorded, not fixed.
+- **Weeks 1–12 and every closed week.** Not rewritten, not shortened.
+
+### 8. Verification before pushing
+All four gates run against the edited tree, in order:
+
+1. **`python3 check_plan.py` → exit 0.** `plan lines OK (text ≤ 60, why ≤ 120, from 2026-11-09)`.
+   The new line measures **55** and its `why` **111**. Neither contains the word "or".
+2. **`npm run build` → clean**, `✓ built in 1.21s`, main bundle 374.59 kB / 97.48 kB gzipped.
+3. **Patch-anchor assertions (gotcha 14) → all 11 present**: TODAY, LAST_RUN, LAST_DATA,
+   hrvBaseline, daily, sleep, weight, nutrition, body, CSV_DATA, HYROX_DATA.
+4. **`update.patch()` round-trip against a COPY of the real `src/App.jsx`**, importing the module
+   body above `# ── Main ──` (`head -1099 update.py`) with a synthetic 2026-12-03 wellness dict, a
+   weight tuple and one CSV row:
+   - daily row patched as `    {date:"2026-12-03",hrv:70,rhr:48,...}` — **4-space indent preserved**
+   - sleep row patched as `    {date:"2026-12-03",deep:83,rem:0,...}` — **4-space indent preserved**
+   - **182 daily and 181 sleep rows, 0 with a wrong indent** (gotcha 2's backstop verified across
+     the whole array, not just the new line)
+   - weight upserted as `["2026-12-03",74.9]` inside its own array span
+   - CSV row upserted
+   - `TODAY` advanced to 2026-12-04
+   - **`SCHEDULE`, `TAPER_PLAN` and `HYROX_DATA` byte-identical through the patch**, and the new
+     9 Dec line survives it verbatim
+
+Two notes on the harness, for the next cold session. `patch()`'s signature is
+`(date_str, wellness, csv_rows, advance_today=True, hyrox_sessions=None)`; **`wellness["weight"]` is
+a `(date, kg)` tuple**, not a float, and **`csv_rows` are raw CSV line strings**, not field lists —
+both wrong in my first attempt, both failing loudly rather than silently, which is the right
+behaviour. And `sleep_score` is written by `str(wellness.get("sleep_score", "null"))` at
+`update.py:714`: a dict that carries the key with a Python `None` writes the literal `None` into the
+array. That is an artifact of my synthetic input, not a live bug — the committed file holds **86**
+`sleep_score:null` and **zero** `sleep_score:None` — but a future harness should omit the key rather
+than set it to `None`.
+
+Then `git add -A && git commit && git push`, with `git pull --rebase origin main` and 2s/4s/8s/16s
+backoff on rejection — the garmin-bot pushes every ten minutes.
+
+---
+
 ## 2026-12-02
 - adherence: **no ACTION REQUIRED and no WATCH — "Every prescribed session type has been trained at
   least once."** Window 11 Nov – 2 Dec: **ski 6 / 5, short by 1** · row 0 prescribed / **2 done
