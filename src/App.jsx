@@ -1999,12 +1999,17 @@ function estTrimp(session, model, hrOverride) {
 /* Does a logged activity satisfy a planned session? Ordered most specific
    first: the roxzone line says "station → jog → station" and would otherwise
    be claimed by a run. */
+const ergText = (a) => (a.Title || "") + " " + (a["Activity Type"] || "");
 const SESSION_MATCHERS = [
   [/tennis/i,                      (a) => isTennis(a)],
   [/hyrox|circle @|roxzone/i,      (a) => isHyrox(a) || /hyrox|circle|roxzone/i.test(a.Title || "")],
   [/sauna|massage/i,               (a) => isRecovery(a)],
-  [/strength|sled|lunge|pulldown|wall ball/i, (a) => isStrength(a)],
-  [/\bski\b|\brow\b|erg/i,         (a) => /ski|row|erg|elliptical/i.test((a.Title || "") + " " + (a["Activity Type"] || ""))],
+  [/strength|sled|lunge|pulldown|wall ball|\bgym\b|\blift\b/i, (a) => isStrength(a)],
+  // Never a strength session: its title lists exercises ("Barbell row 50"), which read as an erg.
+  // A ski line needs the SkiErg and a row line the rower; a plain "erg" line takes either.
+  [/\bski\b/i,                     (a) => !isStrength(a) && /\bski/i.test(ergText(a))],
+  [/\brow\b/i,                     (a) => !isStrength(a) && /\brow/i.test(ergText(a))],
+  [/erg/i,                         (a) => !isStrength(a) && /\bski|\brow|erg\b|elliptical/i.test(ergText(a))],
   [/swim/i,                        (a) => /swim/i.test(a["Activity Type"] || "")],
   [/spin|bike|cycl/i,              (a) => /cycl|bike/i.test(a["Activity Type"] || "")],
   [/run|jog|km\b|\bTT\b/i,         (a) => isRun(a)],
