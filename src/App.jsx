@@ -199,6 +199,7 @@ const HEALTH_DATA = {
     {date:"2026-12-02",hrv:57,rhr:43,spo2:98,resp:11.0,sleep_score:null},
     {date:"2026-12-03",hrv:70,rhr:48,spo2:97,resp:13.0,sleep_score:null},
     {date:"2026-12-04",hrv:43,rhr:60,spo2:93,resp:16.0,sleep_score:null},
+    {date:"2026-12-05",hrv:64,rhr:44,spo2:96,resp:12.0,sleep_score:88},
   ],
   sleep: [
     {date:"2026-04-14",deep:111,rem:94,light:259,awake:0},
@@ -383,6 +384,7 @@ const HEALTH_DATA = {
     {date:"2026-12-02",deep:142,rem:98,light:216,awake:0},
     {date:"2026-12-03",deep:83,rem:0,light:318,awake:21},
     {date:"2026-12-04",deep:0,rem:19,light:320,awake:7},
+    {date:"2026-12-05",deep:145,rem:109,light:222,awake:10},
   ],
   // MyFitnessPal daily totals, written by mfp.py: kcal, grams of protein/carbs/
   // fat/fiber, and the calorie goal MFP had set for that day. One row per line,
@@ -1328,11 +1330,11 @@ Cycling,2026-04-18 12:38:04,false,"VLN - 100km","36,61","1.339","03:41:36","104"
 
 const TODAY = "2026-12-05";
 // LAST_RUN: when update.py last attempted a sync (any outcome). LAST_DATA: when fresh Garmin data was last ingested. Both ISO UTC, written by update.py.
-const LAST_RUN  = "2026-12-05T05:07:00Z";
-const LAST_DATA = "2026-12-05T05:07:00Z";
+const LAST_RUN  = "2026-12-05T06:07:00Z";
+const LAST_DATA = "2026-12-05T06:07:00Z";
 
 // LAST_MFP: when mfp.py last fetched MyFitnessPal successfully ("" = never connected).
-const LAST_MFP  = "2026-12-05T05:07:00Z";
+const LAST_MFP  = "2026-12-05T06:07:00Z";
 
 // Column layout that update.py's fetch_activities() actually writes: 44 fields.
 // The header row embedded in CSV_DATA is the older 42-column Garmin export
@@ -2728,7 +2730,7 @@ function Empty({ children }) {
 
 // HRV baseline (rolling weekly average). Rewritten by update.py — keep this
 // declaration on one line and in this exact shape.
-const hrvBaseline = 59; // updated 2026-12-04
+const hrvBaseline = 60; // updated 2026-12-05
 
 /* ═══════════════════════════════════════════════════════════════════════════
    SESSION ANALYSIS — derived, never hardcoded.
